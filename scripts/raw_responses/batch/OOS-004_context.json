@@ -1,0 +1,41 @@
+{
+  "question_id": "OOS-004",
+  "route": "/v1/context",
+  "status_code": 200,
+  "latency_seconds": 0.415,
+  "response": {
+    "query": "What is the exact weather forecast in Oulu for next week?",
+    "contexts": [
+      {
+        "text": ".   −15000 −7500 0 7500 15000 Visit-time inertial x (km)   −15000   −7500   0   7500   15000   Vi sit   -ti m   e in   er tia   l y (k   m )   Low shell   High shell   Moon   0% 50% 100% Mission progress   Route Lambert Wait Start Final   (b) Refined strategy at S112: phase-proximal construc- tion and retiming (393.229 days).   Figure 8: Route and timing refinement within the W01 KTTSP-hard trajectory. Figures (a) and (b) visualize two evaluator-valid candidates that visit the same target set. Target color progresses from blue to yellow with scheduled visit order, and thin links connect consecutive targets.   3.3 Scientific Modeling   3.3.1 Setup   Benchmark and tasks SciModelingBench tests whether agents can use offline observations to find high-value designs for a hidden scientific or engineering objective. Its 12 tasks cover seven settings across DNA binding, RNA and protein design, superconducting materials, preclinical toxicology, and embodied control. Six DrugMatrix tasks use the same study collection but predict different clinical pathology endpoints.",
+        "score": 0.3726778020302893,
+        "source": "094 - ScienceFlow A long-horizon agent for ML research, scientific discovery and beyond.pdf",
+        "page": 18
+      },
+      {
+        "text": "1569 1570 1571 1572 1573 1574 1575 1576 1577 1578 1579 1580 1581 1582 1583 1584 1585 1586 1587 1588 1589 1590 1591 1592 1593 1594 1595 1596 1597 1598 1599 1600 1601 1602 1603 1604 1605 1606 1607 1608 1609 1610 1611 1612 1613 1614 1615 1616 1617 1618 1619   Under review as a conference paper at ICLR 2025   Task 19: Time Series Forecasting with Seq2Seq LSTM on Rossmann Store Sales   Query Develop a sales forecasting system using a sequence-to-sequence model based on LSTM with the Rossmann Store Sales dataset, downloading it from Kaggle here and loading it in src/data loader.py. Split the data into training and testing sets and save them in src/data loader.py. Apply a sequence-to-sequence model based on LSTM and save the trained model under the models/saved models/ directory. Save the forecast results as results/figures/forecast results.png.",
+        "score": 0.37173222950275553,
+        "source": "139 - Agent-as-a-Judge: Evaluating Agents with Agents.pdf",
+        "page": 30
+      },
+      {
+        "text": "ZYiiRJonNFqovzdyHCs1jUMzOU+pVr25+J/Xz3R05edMpJmmgiwPRRlHOkHzFtCQSUo0nxqCiWQmKyJjLDHRpquKKcFd/fI66TYbrtfwbpu1llfUUYZTOIMLcOESWnADbegAgQye4RXerCfrxXq3PpajJavYOYE/sD5/APYgkpw=</latexit>S6",
+        "score": 0.37058051373721207,
+        "source": "110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf",
+        "page": 9
+      },
+      {
+        "text": "ZYiiRJonNFqovzdyHCs1jUMzOU+pVr25+J/Xz3R05edMpJmmgiwPRRlHOkHzFtCQSUo0nxqCiWQmKyJjLDHRpquKKcFd/fI66TYbrtfwbpu1llfUUYZTOIMLcOESWnADbegAgQye4RXerCfrxXq3PpajJavYOYE/sD5/APYgkpw=</latexit>S6",
+        "score": 0.37058051373721207,
+        "source": "110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf",
+        "page": 9
+      },
+      {
+        "text": "ZYiiRJonNFqovzdyHCs1jUMzOU+pVr25+J/Xz3R05edMpJmmgiwPRRlHOkHzFtCQSUo0nxqCiWQmKyJjLDHRpquKKcFd/fI66TYbrtfwbpu1llfUUYZTOIMLcOESWnADbegAgQye4RXerCfrxXq3PpajJavYOYE/sD5/APYgkpw=</latexit>S6",
+        "score": 0.37058051373721207,
+        "source": "110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf",
+        "page": 9
+      }
+    ]
+  }
+}

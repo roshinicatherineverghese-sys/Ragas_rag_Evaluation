@@ -1,0 +1,66 @@
+{
+  "question_id": "DOC-010",
+  "route": "/v1/chat/completions",
+  "status_code": 200,
+  "latency_seconds": 1.139,
+  "response": {
+    "id": "chatcmpl-790f7f7f-505f-472e-981a-0838b2534242",
+    "object": "chat.completion",
+    "created": 1795450356,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "G-Eval addresses the problem of evaluating natural language generation (NLG) tasks, such as text summarization and dialogue response generation, by providing a prompt-based evaluation method that uses LLMs to generate a chain-of-thoughts and calculate scores based on token probabilities. This approach aims to provide a more fine-grained and continuous evaluation score compared to traditional discrete scores.\n\nAI Agents That Matter, on the other hand, addresses the shortcomings in the evaluation of AI agents, focusing on the need for a more comprehensive set of metrics beyond just accuracy. It highlights issues such as the narrow focus on accuracy, the conflation of model and downstream developer needs, inadequate holdout sets leading to overfitting, and the lack of standardization in evaluation practices. The paper proposes a framework to address these issues and improve the development of agents that are useful in real-world applications."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1720,
+      "completion_tokens": 177,
+      "total_tokens": 1897
+    },
+    "contexts": [
+      {
+        "text": "AI Agents That Matter   Sayash Kapoor∗, Benedikt Stroebl∗, Zachary S. Siegel, Nitya Nadgir, Arvind Narayanan   Princeton University July 2, 2024   Abstract   AI agents are an exciting new research direction, and agent development is driven by benchmarks. Our analysis of current agent benchmarks and evaluation practices reveals several shortcomings that hinder their usefulness in real-world applications. First, there is a narrow focus on accuracy without attention to other metrics. As a result, SOTA agents are needlessly complex and costly, and the community has reached mistaken conclusions about the sources of accuracy gains. Our focus on cost in addition to accuracy motivates the new goal of jointly optimizing the two metrics. We design and implement one such optimization, showing its potential to greatly reduce cost while maintaining accuracy. Second, the benchmarking needs of model and downstream developers have been conflated, making it hard to identify which agent would be best suited for a particular application. Third, many agent benchmarks have inadequate holdout sets, and sometimes none at all. This has led to agents that are fragile because they take shortcuts and overfit to the benchmark in various ways. We prescribe a principled framework for avoiding overfitting. Finally, there is a lack of standardization in evaluation practices, leading to a pervasive lack of reproducibility.",
+        "score": 0.5373400227360091,
+        "source": "005 - AI Agents That Matter.pdf",
+        "page": 1
+      },
+      {
+        "text": "We prescribe a principled framework for avoiding overfitting. Finally, there is a lack of standardization in evaluation practices, leading to a pervasive lack of reproducibility. We hope that the steps we introduce for addressing these shortcomings will spur the development of agents that are useful in the real world and not just accurate on benchmarks.   1 Introduction   Compound AI systems, or AI agents, are becoming an important research direction. Zaharia et al. [63] argue that “compound AI systems will likely be the best way to maximize AI results in the future, and might be one of the most impactful trends in AI in 2024.” Over a dozen agent benchmarks have been released, spanning domains such as web interaction [66], programming [21] and tool use [39]. Many benchmarks developed for LLM evaluation have also been used for agent evaluation.   Agent evaluation differs from language model evaluation in fundamental ways. Agents can be used on tasks that are harder, more realistic, have more real-world utility, and usually don’t have a single correct answer. For example, agents can use the command line to carry out tasks; SWE-Agent even includes its own agent-computer interface [59]. Agents can cost much more than a single model call. For example, the authors of SWE-Agent capped each run of the agent at $4 USD, which translates to hundreds of thousands of language model tokens.   As a result, agent benchmarking comes with distinct challenges.",
+        "score": 0.5122165603096476,
+        "source": "005 - AI Agents That Matter.pdf",
+        "page": 1
+      },
+      {
+        "text": "We found pervasive shortcomings in the reproducibility of WebArena and HumanEval evaluations (Table A6). These errors inflate accuracy estimates and lead to overoptimism about agent capabilities.   The overarching goal of our work is to stimulate the development of agents that are useful in the real world and not just accurate on benchmarks. (1) and (2) above do this by incorporating metrics beyond accuracy into agent evaluation and optimization; (4) and (5) do so by improving precision about what a benchmark aims to measures and ensuring that it actually measures that; and (3) does both.   1.1 What is an AI agent?   In traditional AI, agents are defined as entities that perceive and act upon their environment [40]. In the LLM era, the term is used in a narrower way (a thermostat would qualify as an agent under the traditional definition). Many researchers have tried to formalize the community’s intuitive understanding of what constitutes an agent in the context of language-model-based systems. Many of them view it as a spectrum — sometimes denoted by the term ‘agentic’ [38] — rather than a binary definition of an agent. We agree with this perspective. Since there are already many definitions, we do not provide a new one, but rather identify the factors that cause an AI system to be considered more agentic according to existing definitions. We found three clusters of factors.   • Environment and goals.",
+        "score": 0.5094499672188334,
+        "source": "005 - AI Agents That Matter.pdf",
+        "page": 2
+      },
+      {
+        "text": "LLM-based metrics can provide a more fine- grained continuous score by re-weighting the discrete scores by their respective token prob- abilities.   4. LLM-based metrics have a potential issue of preferring LLM-generated texts over human- written texts, which may lead to the self- reinforcement of LLMs if LLM-based metrics are used as the reward signal for improving themselves.   2 Method   G-EVAL is a prompt-based evaluator with three main components: 1) a prompt that contains the def- inition of the evaluation task and the desired evalu- ation criteria, 2) a chain-of-thoughts (CoT) that is a set of intermediate instructions generated by the LLM describing the detailed evaluation steps, and 3) a scoring function that calls LLM and calculates the score based on the probabilities of the return tokens.   Prompt for NLG Evaluation The prompt is a natural language instruction that defines the evalu- ation task and the desired evaluation criteria. For example, for text summarization, the prompt can be:   You will be given one summary written for a news article. Your task is to rate the summary on one metric.   Please make sure you read and under- stand these instructions carefully. Please keep this document open while reviewing, and refer to it as needed.",
+        "score": 0.5008997538944029,
+        "source": "134 - G-Eval NLG Evaluation using GPT-4 with Better Human Alignment.pdf",
+        "page": 2
+      },
+      {
+        "text": "correlations of different metrics on SummEval bench- mark. G-EVAL without probabilities (italicized) should not be considered as a fair comparison to other metrics on τ , as it leads to many ties in the scores. This results in a higher Kendall-Tau correlation, but it does not fairly reflect the true evaluation ability. More details are in Section 4.   as the backbone model, and G-EVAL-3.5 to indi- cate G-EVAL with GPT-3.5 as the backbone model. Example prompts for each task are provided in the Appendix.   3.2 Benchmarks   We adopt three meta-evaluation benchmarks to measure the correlation between G-EVAL and human judgments.   SummEval (Fabbri et al., 2021) is a bench- mark that compares different evaluation methods for summarization. It gives human ratings for four aspects of each summary: fluency, coherence, consistency and relevance. It is built on the CNN/DailyMail dataset (Hermann et al., 2015)   Topical-Chat (Mehri and Eskenazi, 2020) is a testbed for meta-evaluating different evaluators on dialogue response generation systems that use knowledge. We follow (Zhong et al., 2022) to use its human ratings on four aspects: naturalness, coherence, engagingness and groundedness.",
+        "score": 0.5002806569065334,
+        "source": "134 - G-Eval NLG Evaluation using GPT-4 with Better Human Alignment.pdf",
+        "page": 4
+      }
+    ],
+    "sources": [
+      "005 - AI Agents That Matter.pdf",
+      "005 - AI Agents That Matter.pdf",
+      "005 - AI Agents That Matter.pdf",
+      "134 - G-Eval NLG Evaluation using GPT-4 with Better Human Alignment.pdf",
+      "134 - G-Eval NLG Evaluation using GPT-4 with Better Human Alignment.pdf"
+    ]
+  }
+}

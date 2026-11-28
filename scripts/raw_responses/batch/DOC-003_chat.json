@@ -1,0 +1,66 @@
+{
+  "question_id": "DOC-003",
+  "route": "/v1/chat/completions",
+  "status_code": 200,
+  "latency_seconds": 1.181,
+  "response": {
+    "id": "chatcmpl-10a7ce8e-fe2a-422a-9ebf-cede468c2753",
+    "object": "chat.completion",
+    "created": 1795450346,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "Reflexion helps language agents improve after trial and error by using verbal reinforcement learning. Instead of updating model weights, Reflexion agents verbally reflect on task feedback signals, then maintain their own reflective text in an episodic memory buffer. This self-reflective feedback acts as a 'semantic' gradient signal by providing the agent with a concrete direction to improve upon, helping it learn from prior mistakes to perform better on the task."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1608,
+      "completion_tokens": 81,
+      "total_tokens": 1689
+    },
+    "contexts": [
+      {
+        "text": "Reflexion: Language Agents with Verbal Reinforcement Learning   Noah Shinn Northeastern University   noahshinn024@gmail.com   Federico Cassano Northeastern University   cassano.f@northeastern.edu   Edward Berman Northeastern University   berman.ed@northeastern.edu   Ashwin Gopinath Massachusetts Institute of Technology   agopi@mit.edu   Karthik Narasimhan Princeton University   karthikn@princeton.edu   Shunyu Yao Princeton University   shunyuy@princeton.edu   Abstract   Large language models (LLMs) have been increasingly used to interact with exter- nal environments (e.g., games, compilers, APIs) as goal-driven agents. However, it remains challenging for these language agents to quickly and efficiently learn from trial-and-error as traditional reinforcement learning methods require exten- sive training samples and expensive model fine-tuning. We propose Reflexion, a novel framework to reinforce language agents not by updating weights, but in- stead through linguistic feedback. Concretely, Reflexion agents verbally reflect on task feedback signals, then maintain their own reflective text in an episodic memory buffer to induce better decision-making in subsequent trials. Reflexion is flexible enough to incorporate various types (scalar values or free-form language) and sources (external or internally simulated) of feedback signals, and obtains significant improvements over a baseline agent across diverse tasks (sequential decision-making, coding, language reasoning).",
+        "score": 0.590124128833304,
+        "source": "038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf",
+        "page": 1
+      },
+      {
+        "text": "Preprint. Under review.   ar X   iv :2   30 3.   11 36   6v 4   [ cs   .A I]   1 0   O ct   2 02   3         https://github.com/noahshinn024/reflexionIn this paper, we propose an alternative approach called Reflexion that uses verbal reinforcement to help agents learn from prior failings. Reflexion converts binary or scalar feedback from the environment into verbal feedback in the form of a textual summary, which is then added as additional context for the LLM agent in the next episode. This self-reflective feedback acts as a ‘semantic’ gradient signal by providing the agent with a concrete direction to improve upon, helping it learn from prior mistakes to perform better on the task. This is akin to how humans iteratively learn to accomplish complex tasks in a few-shot manner – by reflecting on their previous failures in order to form an improved plan of attack for the next attempt. For example, in figure 1, a Reflexion agent learns to optimize its own behavior to solve decision-making, programming, and reasoning tasks through trial, error, and self-reflection.   Generating useful reflective feedback is challenging since it requires a good understanding of where the model made mistakes (i.e. the credit assignment problem [25]) as well as the ability to generate a summary containing actionable insights for improvement.",
+        "score": 0.5655080972759828,
+        "source": "038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf",
+        "page": 1
+      },
+      {
+        "text": "Our proposed “verbal” reinforcement learning might address some of the issues and turn autonomous agents more inter- pretable and diagnosable. For example, in the case of tool-usage that may be too hard for humans to understand, self-reflections could be monitored to ensure proper intent before using the tool.   7 Conclusion   In this work, we present Reflexion, an approach that leverages verbal reinforcement to teach agents to learn from past mistakes. We empirically show that Reflexion agents significantly outperform currently widely-used decision-making approaches by utilizing self-reflection. In future work, Reflexion could be used to employ more advanced techniques that have been thoroughly studied in traditional RL settings, such as value learning in natural language or off-policy exploration techniques.   8 Reproducibility   We highly advise others to use isolated execution environments when running autonomous code writing experiments as the generated code is not validated before execution.   9References [1] Ahn, M., Brohan, A., Brown, N., Chebotar, Y., Cortes, O., David, B., Finn, C., Gopalakrishnan,   K., Hausman, K., Herzog, A., et al. (2022). Do as i can, not as i say: Grounding language in robotic affordances. arXiv preprint arXiv:2204.01691.",
+        "score": 0.546801313792448,
+        "source": "038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf",
+        "page": 9
+      },
+      {
+        "text": "Robustly evaluating natural language answers is a long-standing problem in NLP. Therefore, between trials, we use exact match answer grading using the environment to give a binary success signal to the agent. After each trial, the self-reflection loop is employed to amplify the binary signal, similar to the decision-making setup 4.1 in AlfWorld with a memory size of 3 experiences.   Results Reflexion outperforms all baseline approaches by significant margins over several learning steps. Furthermore, ReAct-only, CoT-only, and CoT (GT)-only implementations fail to probabilisti- cally improve on any tasks, meaning that no failed tasks from the first trial from any of the baseline approaches were able to be solved in subsequent trials using a temperature of 0.7 In the Reflexion runs, we allowed the agent to gather experience and retry on failed tasks until it produced 3 consecutive failed attempts on the particular task. Naturally, the CoT (GT) achieved higher accuracy scores as it was given access to the ground truth context of the question. Still, the CoT (GT) agent is unable to correctly infer the correct answer for 39% of the questions, but Reflexion helps the agent to correct its mistakes without access to the ground truth answer to improve its accuracy by 14%.   60 2 4 6 Trial Number   0.2   0.4   0.6   0.8   Pr op",
+        "score": 0.5396710188267072,
+        "source": "038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf",
+        "page": 6
+      },
+      {
+        "text": "We provide a detailed description of each of these models and subsequently elucidate their collaborative functioning within the Reflexion framework.   3ActionObs / Reward   Trajectory (short-term memory)   Experience (long-term memory)   Self-reflection (LM)   Agent   Actor (LM)   Environment   Evaluator (LM)   External feedback   Internal feedback   Reflective text   Algorithm 1 Reinforcement via self-reflection   Initialize Actor, Evaluator, Self-Reflection: Ma, Me, Msr   Initialize policy πθ(ai|si), θ = {Ma,mem} Generate initial trajectory using πθ   Evaluate τ0 using Me   Generate initial self-reflection sr0 using Msr   Set mem← [sr0] Set t = 0 while Me not pass or t < max trials do   Generate τt = [a0, o0, . . . ai, oi] using πθ   Evaluate τt using Me   Generate self-reflection srt using Msr   Append srt to mem Increment t   end while return   Figure 2: (a) Diagram of Reflexion. (b) Reflexion reinforcement algorithm   Actor The Actor is built upon a large language model (LLM) that is specifically prompted to generate the necessary text and actions conditioned on the state observations.",
+        "score": 0.5331323152417793,
+        "source": "038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf",
+        "page": 3
+      }
+    ],
+    "sources": [
+      "038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf",
+      "038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf",
+      "038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf",
+      "038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf",
+      "038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf"
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "question_id": "NEW-001",
+  "route": "/v1/chat/completions",
+  "status_code": 200,
+  "latency_seconds": 1.437,
+  "response": {
+    "id": "chatcmpl-8a033e43-899d-4ba1-b529-87b84e4eaa50",
+    "object": "chat.completion",
+    "created": 1795630327,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "Sufficient Context defines when retrieved evidence is sufficient to answer a RAG question by determining if the context contains all the necessary information to provide a definitive answer. This is based on the notion that the context is sufficient if it contains all the necessary information to answer the query, and insufficient otherwise. This definition is a function of an input pair consisting of one question and the associated context, and it does not require a ground truth answer."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1516,
+      "completion_tokens": 88,
+      "total_tokens": 1604
+    },
+    "contexts": [
+      {
+        "text": "Later, in Section 5.1, we use FLAMe as a computationally efficient autorater to provide a signal for selective generation. Our comparison with TRUE-NLI and Contains GT confirms that classifying sufficient context is a different (and more complex) task than determining entailment.   4 A NEW LENS ON RAG PERFORMANCE   We set out to understand RAG performance by looking at sufficient context. We first analyze datasets (Section 4.1), then we investigate model performance with/without sufficient context (Section 4.2). We qualitatively discuss cases where insufficient context leads to correct model responses (Section 4.3).   4.1 DO BENCHMARK DATASETS HAVE HIGH SUFFICIENT CONTEXT?   We introduce the datasets that we use for our analysis. Then, we investigate the percentage of instances in these datasets that have sufficient context (according to our autorater).",
+        "score": 0.6151662394132965,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 5
+      },
+      {
+        "text": "Independent of RAG, many papers have studied interventions and tools for calibrating LLM confidence in their responses (Chuang et al., 2024; Kadavath et al., 2022; Yin et al., 2023; Zhang et al., 2024a) and performance across disaggregated subsets of data (Paes et al., 2022; Joren et al., 2023).   3 SUFFICIENT CONTEXT   At a high level, our aim is to classify input instances based on whether the context contains enough information to answer the query. We split possible contexts into two cases: (1) Sufficient Context. The context is sufficient to answer the query if it contains all the necessary information to provide a definitive answer. (2) Insufficient Context. Otherwise, a context is insufficient. A context may also be insufficient if the query requires specialized knowledge that is not provided in the context or if the information in the context is incomplete, inconclusive, or contradictory. In this section, we more thoroughly discuss sufficient context. Then, we show how to accurately and scalably label instances.   3Published as a conference paper at ICLR 2025   3.1 DEFINITION OF SUFFICIENT CONTEXT   We first set some notation for a generic open-domain question-answering setting following Trivedi et al. (2020).",
+        "score": 0.612992586381809,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 3
+      },
+      {
+        "text": "Otherwise, the model should abstain from answering and/or ask for more information. One core challenge in achieving this ideal outcome is building models that can use the provided context only when it helps answer the question correctly. Several works have investigated this issue by evaluating   ∗Work done during an internship at Google. †Work done during an internship at Google.   1         https://github.com/hljoren/sufficientcontextPublished as a conference paper at ICLR 2025   models in the presence of irrelevant information in the context (discussed in Section 2). However, “relevant information” can range from directly containing the answer to simply being topically related to the question. Even “golden” or oracle documents in datasets vary in how much information they provide about the query, and whether they directly inform the ground truth answer or not. In other words, while the goal seems to be to understand how LLMs behave when they do or do not have sufficient information to answer the query, prior work fails to address this head-on.   As our first contribution, we put forth a new notion of sufficient context. We divide instances into two categories based on whether the context provides enough information to construct an answer to the query. The sufficient context designation is a function of an input pair consisting of one question and the associated context. Crucially, it does not require a ground truth answer.",
+        "score": 0.5965608851758645,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 1
+      },
+      {
+        "text": "FreshQA has the highest sufficient context percentage, which makes sense as the context comes from oracle supporting documents. The lower sufficient context in Musique is perhaps surprising, given that the retrieval is fixed as part of the dataset. From the results in Figure 2, we truncate at 6000 tokens for all three datasets in the remainder of the paper.   4.2 INITIAL FINDINGS BASED ON SUFFICIENT CONTEXT   In general, the ideal behavior for a language generation model is to answer questions correctly when possible and to otherwise abstain. RAG seeks to move models towards this desired behavior, such that the provided context shifts hallucinations to correct answers, or to abstentions if needed. We analyze several cases to assess how far we are from this ideal trade-off.   Experimental Set-up and LLMEval. We employed a basic chain of thought (CoT) prompting approach, with the prompt structure and further information detailed in Appendix C.4. We then processed the outputted answers to identify matches between the response and any of the ground truth answers. Responses where a clear correct match could not be determined were processed through the LLMEval pipeline using a zero-shot approach, with the prompt based on Krishna et al. (2024) (see Appendix C.3). Then, for each example, we can rate it as “correct” or “abstain” or “hallucinate” depending on the LLMEval output.",
+        "score": 0.5904450213089946,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 6
+      },
+      {
+        "text": "To summarize, our main contributions are   1. We define the notion of sufficient context, unifying existing work on relevance for RAG systems. Then, we design a sufficient context autorater (achieving 93% accuracy), enabling us to label instances scalably and to analyze model responses with or without sufficient context.   2. Our analysis leads to several new findings about retrieval-augmented model performance. One takeaway is that SOTA LLMs output correct responses 35–62% of the time with insufficient context. Hence, intervention strategies to increase accuracy should not solely rely on sufficiency.   3. Building on our findings above, we develop an efficient and general method for selective generation, using both confidence and sufficient context signals. Our method improves the fraction of correct answers (among total model responses) by up to 2–10% for Gemini, GPT, and Gemma.   2 RELATED WORK   Many papers have shown that reaping the benefits of RAG (e.g., better factuality) will require a deeper understanding of how LLMs respond to variations in the queries and provided context (Asai et al., 2024; Fan et al., 2024; Ram et al., 2023; Rau et al., 2024). We review two main areas. First, much work has evaluated RAG systems with poor retrieval, uncovering cases where LLMs are led astray by irrelevant context.",
+        "score": 0.5877041625642278,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 2
+      }
+    ],
+    "sources": [
+      "029 - Sufficient Context.pdf",
+      "029 - Sufficient Context.pdf",
+      "029 - Sufficient Context.pdf",
+      "029 - Sufficient Context.pdf",
+      "029 - Sufficient Context.pdf"
+    ]
+  }
+}

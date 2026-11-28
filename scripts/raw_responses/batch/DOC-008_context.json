@@ -1,0 +1,41 @@
+{
+  "question_id": "DOC-008",
+  "route": "/v1/context",
+  "status_code": 200,
+  "latency_seconds": 0.403,
+  "response": {
+    "query": "How do AutoGen and Generative Agents differ in the systems they primarily describe?",
+    "contexts": [
+      {
+        "text": "There are a few other specialized single-agent or multi-agent systems, such as Voyager (Wang et al., 2023a) and Generative Agents (Park et al., 2023), which we skip due to lower relevance. In Table 1, we summarize differences between AutoGen and the most relevant multi-agent systems.   Table 1: Summary of differences between AutoGen and other related multi-agent systems. infras- tructure: whether the system is designed as a generic infrastructure for building LLM applications. conversation pattern: the types of patterns supported by the implemented systems. Under the ‘static’ pattern, agent topology remains unchanged regardless of different inputs. AutoGen allows flexible conversation patterns, including both static and dynamic patterns that can be customized based on different application needs. execution-capable: whether the system can execute LLM- generated code; human involvement: whether (and how) the system allows human participation during the execution process of the system. AutoGen allows flexible human involvement in multi- agent conversation with the option for humans to skip providing inputs.",
+        "score": 0.6649035212721406,
+        "source": "064 - AutoGen Enabling Next-Gen LLM Applications via Multi-Agent Conversation Framework.pdf",
+        "page": 15
+      },
+      {
+        "text": "Auto- Gen is a recent agentic framework that creates multiple autonomous agents with tool usage.   For a standardized comparison of each system’s ability to plan and use tools over multiple steps, we configure all agent frameworks, including OctoTools, to use the same underlying model (GPT-4o) and hy- perparameters. They share the same toolset (with the same implementations of tools), a maximum reasoning budget of 10 steps, and a time budget of 300 seconds. Under this controlled setup, performance differences are attributable to the agent architecture and workflow rather than differences in tool coverage. See §B for further details.a b   OctoTools (ours) AutoGen   GPT-Functions LangChain   32.2   29.8 89.4   76.7 89.3 3. 02. 33. 1   11. 2   3. 4   3. 0   2. 1   7.1   3.7   7.3   2.4   9. 7   6. 1   3. 3   Figure 4: a. Tool usage distribution in OctoTools and agent baselines averaged from 16 tasks. b. Tool usage distribution across 16 tasks in OctoTools. OctoTools takes advantage of different external tools to address task-specific challenges.",
+        "score": 0.5863586638156566,
+        "source": "066 - OctoTools An Agentic Framework with Extensible Tools for Complex Reasoning.pdf",
+        "page": 6
+      },
+      {
+        "text": "With AutoGen, humans can seamlessly and optionally cooperate with AIs to solve problems or generally participate in the activity. AutoGen also facilitates inter- active user instructions to ensure the process stays on the desired path. (A1, A2, A5, and A6)   • Collaborative/adversarial agent interactions: Like many collaborative agent systems (Dong et al., 2023), agents in AutoGen can share information and knowledge, to complement each other’s abilities and collectively arrive at better solutions. (A1, A2, A3, and A4). Analogously, in certain scenarios, some agents are required to work in an adversarial way. Relevant information is shared among different conversations in a controlled manner, preventing distraction or hallucination. (A4, A6). AutoGen supports both patterns, enabling effective utilization and augmentation of LLMs.   B.1 General Guidelines for Using AutoGen   Below we give some recommendations for using agents in AutoGen to accomplish a task.   1. Consider using built-in agents first. For example, AssistantAgent is pre-configured to be backed by GPT-4, with a carefully designed system message for generic problem-solving via code. The UserProxyAgent is configured to solicit human inputs and perform tool execution. Many problems can be solved by simply combining these two agents.",
+        "score": 0.5587859237319824,
+        "source": "064 - AutoGen Enabling Next-Gen LLM Applications via Multi-Agent Conversation Framework.pdf",
+        "page": 16
+      },
+      {
+        "text": "In this paper, we introduce generative agents—agents that draw on generative models to simulate believable human behavior—and   demonstrate that they produce believable simulacra of both in- dividual and emergent group behavior. Generative agents draw a wide variety of inferences about themselves, other agents, and their environment; they create daily plans that reflect their char- acteristics and experiences, act out those plans, react, and re-plan when appropriate; they respond when the end user changes their environment or commands them in natural language. For instance, generative agents turn off the stove when they see that their break- fast is burning, wait outside the bathroom if it is occupied, and stop to chat when they meet another agent they want to talk to.1 A society full of generative agents is marked by emergent social dynamics where new relationships are formed, information diffuses, and coordination arises across agents.   To enable generative agents, we describe an agent architecture that stores, synthesizes, and applies relevant memories to generate believable behavior using a large language model. Our architecture comprises three main components. The first is the memory stream, a long-term memory module that records, in natural language, a comprehensive list of the agent’s experiences. A memory retrieval model combines relevance, recency, and importance to surface the records needed to inform the agent’s moment-to-moment behavior.",
+        "score": 0.5537745203889846,
+        "source": "068 - Generative Agents Interactive Simulacra of Human Behavior.pdf",
+        "page": 2
+      },
+      {
+        "text": "Currently, Generative AI is mainly utilized in the field of natural language processing   and in systems without a specific domain. These agents typically generate or summarize data. Generative AI offers   several advantages. First, it enhances agent awareness by relying on communication. Additionally, it improves goal   awareness, as prompts can explicitly convey a user’s intent and objectives. Finally, communication chains facilitate   detailed tracking of provenance through well-designed prompting strategies. This feature is particularly common in   generative AI, where agents heavily rely on inputs from other agents to complete their tasks.   However, Generative AI also has its limitations, which highlight areas for improvement and potential new imple-   mentation strategies. The generative AI agents we identified in our research generally exhibit low autonomy due to   their dependence on communication-based action triggers. This reliance is evident in the observed communication   patterns of incoming instructions and requests, as well as outgoing feedback and notifications. Moreover, these agents   primarily function as black-box systems, which limits operational transparency. Persistence is also weak because of   their reliance on single API calls and limited context windows.   Future Opportunities. Based on current limitations, we have identified several emerging opportunities for advancing   generative AI agents, including novel agent designs for mixed-initiative VA systems, new areas of exploration, and   techniques to expand their capabilities.",
+        "score": 0.5416681854510839,
+        "source": "120 - A Design Space for Intelligent Agents in Mixed-Initiative Visual Analytics.pdf",
+        "page": 27
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "question_id": "NEW-005",
+  "route": "/v1/chat/completions",
+  "status_code": 200,
+  "latency_seconds": 1.237,
+  "response": {
+    "id": "chatcmpl-e5d1b06e-eb26-425a-a1d6-82b251bc64d3",
+    "object": "chat.completion",
+    "created": 1795630335,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "ReWOO decouples reasoning from observations by compartmentalizing the key components of an ALM into three separate modules: Planner, Worker, and Solver. The Planner breaks down a task and formulates a blueprint of interdependent plans, each of which is allocated to the Worker. The Worker retrieves external knowledge from tools to provide evidence. Finally, the Solver synthesizes all the plans and evidence to generate the ultimate answer to the initial task. This separation avoids the redundancy of interleaved prompts in observation-dependent reasoning, thereby significantly reducing token usage and enhancing prompting efficiency. The paper reports consistent performance enhancements with the proposed methodology across six public NLP benchmarks and a curated dataset."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1583,
+      "completion_tokens": 137,
+      "total_tokens": 1720
+    },
+    "contexts": [
+      {
+        "text": "Further- more, we demonstrate the potential of ReWOO for system parameter efficiency through instruction tuning [13] and Specialization [14]. We observe   2Single request to solve a multi-step task with Auto-GPT easily exceeds $1 (excluding API costs).   2(a) Reasoning with Observation (b) ReWOO   Task   Planner Tool   Tool   Tool   P E   Solver   Tool   #E Worker   <exemplars>   <context>   User   Task   T A O   T A O   T A O   LLM Tool Tool Tool   T A   Tool   <exemplars>   <context>   User   Figure 2: In (a) observation-dependent reasoning, the task requested from a user is first wrapped with context prompt and exemplars, then fed into an LLM to initiate a reasoning process. The LLM generates a thought(T) and an action(A), then waits for the observation(O) from tools. The observation is stacked into the prompt history to start the next LLM call. In ReWOO (b), Planner produces at once a list of interdependent plans(P) and calls Worker to fetch evidence(E) from tools. The P and E are combined with the task, and then fed into Solver for the final answer. Note that in (a), the context and exemplars are repeatedly fed into the LLM, resulting in prompt redundancy.",
+        "score": 0.5568688289906621,
+        "source": "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf",
+        "page": 2
+      },
+      {
+        "text": "ReWOO: Decoupling Reasoning from Observations for Efficient Augmented Language Models   Binfeng Xu billxbf@gmail.com   Zhiyuan Peng jerrypeng1937@gmail.com   Bowen Lei bowenlei@stat.tamu.edu   Subhabrata Mukherjee subhabrata.mukherjee@microsoft.com   Yuchen Liu yliu322@ncsu.edu   Dongkuan Xu dxu27@ncsu.edu   Abstract Augmented Language Models (ALMs) blend the reasoning capabilities of Large Language Models (LLMs) with tools that allow for knowledge retrieval and action execution. Existing ALM systems trigger LLM thought processes while pulling observations from these tools in an interleaved fashion. Specifically, an LLM reasons to call an external tool, gets halted to fetch the tool’s response, and then decides the next action based on all preceding response tokens. Such a paradigm, though straightforward and easy to implement, often leads to huge computation complexity from redundant prompts and repeated execution. This study addresses such challenges for the first time, proposing a modular paradigm ReWOO (Reasoning WithOut Observation) that detaches the reasoning process from external observa- tions, thus significantly reducing token consumption. Comprehensive evaluations across six public NLP benchmarks and a curated dataset reveal consistent perfor- mance enhancements with our proposed methodology.",
+        "score": 0.5371717797651594,
+        "source": "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf",
+        "page": 1
+      },
+      {
+        "text": "Worker retrieves external knowledge from tools to provide evidence. Solver synthesizes all the plans and evidence to generate the ultimate answer to the initial task. As shown in Figure 2, ReWOO separates the reasoning process of LLMs from external tools, avoiding the redundancy of interleaved prompts in observation-dependent reasoning, thereby significantly reducing token usage and enhancing prompting efficiency.   Figure 3: Overall benchmark performance of dif- ferent methods.   To holistically evaluate ReWOO, we conduct ex- periments over six multi-step and knowledge- intensive NLP benchmarks and a curated dataset. Evaluation baselines of ReWOO in- clude two non-ALM prompting methods, Direct Prompting, and Chain-of-Thought prompting (CoT) [12], and a prevailing ALM paradigm, ReAct [1], featuring observation-dependent rea- soning. Figure 3 provides an averaged per- formance over benchmarks in Table 2, demon- strating consistent efficiency gain of ReWOO over its observation-dependent counterpart. Further- more, we demonstrate the potential of ReWOO for system parameter efficiency through instruction tuning [13] and Specialization [14].",
+        "score": 0.5252726564240078,
+        "source": "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf",
+        "page": 2
+      },
+      {
+        "text": "Evidence: Hennessy cognac   Plan: Search for more information about the main ingredient.   Evidence: Jas Hennessy & Co., commonly known simply as Hennessy (French pronunciation: ​[ɛnɛsi])…   Plan: Find out the cognac house that makes the main ingredient.   Evidence: Jas Hennessy & Co.   Answer: Jas Hennessy & Co   Planner Worker   Solver   Figure 1: Workflow of ReWOO . Given a question, Planner composes a comprehensive blueprint of interlinked plans prior to tool response. The blueprint instructs Worker to use external tools and collect evidence. Finally, plans and evidence are paired and fed to Solver for the answer.   brings substantial expense to average users2. However, to the best of our knowledge, there is no prior work exploring to reduce the token consumption of ALMs.   This paper proposes ReWOO , a novel prompting paradigm for ALMs. As illustrated in Figure 1, ReWOO compartmentalizes the key components of an ALM: step-wise reasoning, tool-calls, and summarization, into three separate modules: Planner, Worker, and Solver. Planner breaks down a task and formulates a blueprint of interdependent plans, each of which is allocated to Worker. Worker retrieves external knowledge from tools to provide evidence. Solver synthesizes all the plans and evidence to generate the ultimate answer to the initial task.",
+        "score": 0.4881836177615424,
+        "source": "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf",
+        "page": 2
+      },
+      {
+        "text": "This research highlights the potential of ReWOO towards scalable and parameter-efficient ALM.   2 Methodology A salient ability of humans is to predict possible outcomes from to-be-conducted actions. The foreseen outcome of action usually turns out to be instructive enough for adapting and planning on the next steps. Similarly, we design a framework described below.   2.1 ReWOO with Plan-Work-Solve Paradigm   Planner leverages the foreseeable reasoning of LLMs to compose a solution blueprint. Concretely, it contains consecutive tuples (Plan,#E) where Plan represents a descriptive message of the current step, and #Es, subscripted by step number s, is a special token to store presumably correct evidence from corresponding designated Worker[Instruction]. This paradigm enables ReWOO to tackle multi-step and complex tasks, particularly those where a subsequent step depends on the observations of prior steps, by referring to #Es from previous steps in the instructions given to Workers.   Worker enables ReWOO to interact with the environment through tool-calls. Once Planner provides a blueprint, designated Workers are invoked with instruction input, and populate #Es with real evidence or observations.   Solver processes all plans and evidence to formulate a solution to the original task or problem, such as providing answers in QA tasks or returning the work status for action requests.",
+        "score": 0.48405358687255035,
+        "source": "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf",
+        "page": 3
+      }
+    ],
+    "sources": [
+      "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf",
+      "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf",
+      "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf",
+      "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf",
+      "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf"
+    ]
+  }
+}

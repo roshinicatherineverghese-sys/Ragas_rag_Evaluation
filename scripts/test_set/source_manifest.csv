@@ -1,0 +1,10 @@
+﻿catalog_number,catalog_title,catalog_url,status
+5,AI Agents That Matter,https://arxiv.org/abs/2407.01502,listed_in_connected_google_sheet
+17,ReAct: Synergizing Reasoning and Acting in Language Models,https://arxiv.org/abs/2210.03629,listed_in_connected_google_sheet
+38,Reflexion: Language Agents with Verbal Reinforcement Learning,https://arxiv.org/abs/2303.11366,listed_in_connected_google_sheet
+64,AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation Framework,https://arxiv.org/abs/2308.08155,listed_in_connected_google_sheet
+68,Generative Agents: Interactive Simulacra of Human Behavior,https://arxiv.org/abs/2304.03442,listed_in_connected_google_sheet
+2,More Agents Is All You Need,https://arxiv.org/abs/2402.05120,listed_in_connected_google_sheet
+133,G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment,https://arxiv.org/abs/2303.16634,listed_in_connected_google_sheet
+157,Prompt Infection: LLM-to-LLM Prompt Injection within Multi-Agent Systems,https://arxiv.org/abs/2410.07283,listed_in_connected_google_sheet
+174,WOLF: Werewolf-based Observations for LLM Deception and Falsehoods,https://openreview.net/forum?id=ERw9r7wPzl,listed_in_connected_google_sheet

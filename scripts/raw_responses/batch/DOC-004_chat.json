@@ -1,0 +1,66 @@
+{
+  "question_id": "DOC-004",
+  "route": "/v1/chat/completions",
+  "status_code": 200,
+  "latency_seconds": 1.185,
+  "response": {
+    "id": "chatcmpl-c1d810ad-9b12-4ae1-8346-dc71b9ff4cbc",
+    "object": "chat.completion",
+    "created": 1795450347,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "Memory, reflection, and planning are critical components of the Generative Agents architecture. Memory allows the agents to store and retrieve past experiences, which is essential for maintaining long-term coherence and reacting based on past experiences. Reflection enables the agents to generate higher-level insights and thoughts based on their memories and observations, which helps in producing more abstract and believable behavior. Planning allows the agents to sequence their actions over a longer time horizon, ensuring that their behavior is coherent and believable over time. Together, these components support the agents' ability to stay in character, remember, plan, react, and reflect accurately."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1689,
+      "completion_tokens": 121,
+      "total_tokens": 1810
+    },
+    "contexts": [
+      {
+        "text": "When adapted to agents, the objective is to pro- vide agents with the capability to independently   summarize and infer more abstract, complex and high-level information. More specifically, in Gen- erative Agent [20], the agent has the capability to summarize its past experiences stored in memory into broader and more abstract insights. To begin with, the agent generates three key questions based on its recent memories. Then, these questions are used to query the memory to obtain relevant infor- mation. Building upon the acquired information, the agent generates five insights, which reflect the agent high-level ideas. For example, the low-level memories “Klaus Mueller is writing a research pa- per”, “Klaus Mueller is engaging with a librarian to further his research”, and “Klaus Mueller is con- versing with Ayesha Khan about his research” can induce the high-level insight “Klaus Mueller is ded- icated to his research”. In addition, the reflection process can occur hierarchically, meaning that the insights can be generated based on existing insights. In GITM [16], the actions that successfully accom- plish the sub-goals are stored in a list. When the list contains more than five elements, the agent sum- marizes them into a common and abstract pattern and replaces all the elements. In ExpeL [43], two approaches are introduced for the agent to acquire reflection. Firstly, the agent compares successful or failed trajectories within the same task.",
+        "score": 0.628958885692796,
+        "source": "008 - A Survey on Large Language Model based Autonomous Agents.pdf",
+        "page": 9
+      },
+      {
+        "text": "We parse and store the statement as a reflection in the memory stream, including pointers to the memory objects that were cited.   Reflection explicitly allows the agents to reflect not only on their observations but also on other reflections: for example, the second statement about Klaus Mueller above is a reflection that Klaus previously had, not an observation from his environment. As a result, agents generate trees of reflections: the leaf nodes of the tree represent the base observations, and the non-leaf nodes represent thoughts that become more abstract and higher-level the higher up the tree they are.   4.3 Planning and Reacting Challenge: While a large language model can generate plausible be- havior in response to situational information (e.g., [46, 80]), agents need to plan over a longer time horizon to ensure that their sequence of actions is coherent and believable. If we prompt a language model with Klaus’s background, describe the time, and ask what action he ought to take at the given moment, Klaus would eat lunch at 12 pm, but then again at 12:30 pm and 1 pm, despite having alreadyGenerative Agents UIST ’23, October 29-November 1, 2023, San Francisco, CA, USA   eaten his lunch twice. Optimizing for believability in the moment sacrifices believability over time. To overcome this issue, planning is essential.",
+        "score": 0.6212220524953832,
+        "source": "068 - Generative Agents Interactive Simulacra of Human Behavior.pdf",
+        "page": 10
+      },
+      {
+        "text": "In the technical evaluation, we leverage a methodologi- cal opportunity to evaluate an agent’s knowledge and behavior by “interviewing” it in natural language to probe the agents’ ability to stay in character, remember, plan, react, and reflect accurately. We compared several ablations that limit agents’ access to memory, re- flection, and planning. We observe that each of these components is critical to strong performance across these interview tasks. Across the technical and end-to-end evaluation, the most common errors arose when the agent failed to retrieve relevant memories, fabri- cated embellishments to the agent’s memory, or inherited overly formal speech or behavior from the language model.   In sum, this paper makes the following contributions: • Generative agents, believable simulacra of human behavior that are dynamically conditioned on agents’ changing expe- riences and environment.   • A novel architecture that makes it possible for generative agents to remember, retrieve, reflect, interact with other agents, and plan through dynamically evolving circumstances. The architecture leverages the powerful prompting capabili- ties of large language models and supplements those capa- bilities to support longer-term agent coherence, the ability to manage dynamically evolving memory, and recursively produce higher-level reflections.   • Two evaluations, a controlled evaluation and an end-to-end evaluation, that establish causal effects of the importance of components of the architecture, as well as identify break- downs arising from, e.g., improper memory retrieval",
+        "score": 0.6034292337180419,
+        "source": "068 - Generative Agents Interactive Simulacra of Human Behavior.pdf",
+        "page": 3
+      },
+      {
+        "text": "Generative agents take their current environment and past experiences as input and gener- ate behavior as output. Underlying this behavior is a novel agent ar- chitecture that combines a large language model with mechanisms for synthesizing and retrieving relevant information to condition the language model’s output. Without these mechanisms, large language models can output behavior, but the resulting agents may not react based on the agent’s past experiences, may not make important inferences, and may not maintain long-term coherence. Challenges with long-term planning and coherence remain [19] even with today’s most performant models such as GPT-4. Because generative agents produce large streams of events and memories that must be retained, a core challenge of our architecture is to ensure that the most relevant pieces of the agent’s memory are retrieved and synthesized when needed.   At the center of our architecture is the memory stream, a data- base that maintains a comprehensive record of an agent’s experi- ence. From the memory stream, records are retrieved as relevant to plan the agent’s actions and react appropriately to the environment. Records are recursively synthesized into higher- and higher-level reflections that guide behavior. Everything in the architecture is recorded and reasoned over as a natural language description, al- lowing the architecture to leverage a large language model.   Our current implementation utilizes the gpt3.5-turbo version of ChatGPT [77].",
+        "score": 0.6021269879050729,
+        "source": "068 - Generative Agents Interactive Simulacra of Human Behavior.pdf",
+        "page": 8
+      },
+      {
+        "text": "Everything in the architecture is recorded and reasoned over as a natural language description, al- lowing the architecture to leverage a large language model.   Our current implementation utilizes the gpt3.5-turbo version of ChatGPT [77]. We expect that the architectural basics of genera- tive agents—memory, planning, and reflection—will likely remain the same as language models improve. Newer language models (e.g., GPT-4) will continue to expand the expressive power and performance of the prompts that underpin generative agents. As of writing, however, GPT-4’s API was invitation-only, so our agents use ChatGPT.   4.1 Memory and Retrieval Challenge: Creating generative agents that can simulate human behavior requires reasoning about a set of experiences that is far larger than what should be described in a prompt, as the full mem- ory stream can distract the model and does not even currently fit into the limited context window. Consider the Isabella agent an- swering the question, “What are you passionate about these days?” Summarizing all of Isabella’s experiences to fit in the limited con- text window of the language model produces an uninformative response, where Isabella discusses topics such as collaborations for events and projects and cleanliness and organization in a cafe.",
+        "score": 0.5854575569150102,
+        "source": "068 - Generative Agents Interactive Simulacra of Human Behavior.pdf",
+        "page": 8
+      }
+    ],
+    "sources": [
+      "008 - A Survey on Large Language Model based Autonomous Agents.pdf",
+      "068 - Generative Agents Interactive Simulacra of Human Behavior.pdf",
+      "068 - Generative Agents Interactive Simulacra of Human Behavior.pdf",
+      "068 - Generative Agents Interactive Simulacra of Human Behavior.pdf",
+      "068 - Generative Agents Interactive Simulacra of Human Behavior.pdf"
+    ]
+  }
+}

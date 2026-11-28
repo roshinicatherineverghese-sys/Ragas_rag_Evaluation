@@ -1,0 +1,11 @@
+{
+  "question_id": "SMOKE-001",
+  "judge_model": "wnofibsjlomanbprgbdp",
+  "embed_model": "sxnzyzvwqxurdogkfxoe",
+  "metric_scores": {
+    "context_precision": 0.99999999998,
+    "context_recall": 1.0,
+    "answer_relevancy": 0.925967857610641,
+    "faithfulness": 1.0
+  }
+}

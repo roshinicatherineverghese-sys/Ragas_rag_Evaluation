@@ -1,0 +1,66 @@
+{
+  "question_id": "NEW-004",
+  "route": "/v1/chat/completions",
+  "status_code": 200,
+  "latency_seconds": 1.405,
+  "response": {
+    "id": "chatcmpl-18400fe4-1ad4-48a0-ab35-4a5f848eccd7",
+    "object": "chat.completion",
+    "created": 1795630333,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The guidelines for clarifying what an AI system can do (G1) and how well it can perform (G2) differ in their focus. G1 is about making it clear to the user what the AI system is capable of doing, while G2 is about helping the user understand the level of performance the AI system is capable of delivering, including how often it may make mistakes. This distinction is evident in the evolution of these guidelines, as shown in Table 3, where G1 focuses on clarity of capabilities and G2 on clarity of performance quality."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1686,
+      "completion_tokens": 113,
+      "total_tokens": 1799
+    },
+    "contexts": [
+      {
+        "text": "Ethics-focused guidelines can be difcult to fully evaluate in a heuristic evaluation, and successful detection of problems may depend on who is performing the evaluation. Our results related to Guide- lines 5 “Match relevant social norms” and 6 “Mitigate social biases” suggest that diversity among evaluators helps iden- tify a range of issues that might be invisible to members of majority groups.   8 CONCLUSION   We proposed and evaluated 18 generally applicable design guidelines for human-AI interaction. We distilled the guide- lines from over 150 AI-related design recommendations and validated them through three rounds of evaluation. We are hopeful that application of these guidelines will result in better, more human-centric AI-infused systems, and that our   Guidelines Meanings: Diferent   Distinguish: Easy   Distinguish: Hard   Distinguish: Neutral/ Medium   1 & 2 10 6 5 0 1 & 11 11 6 3 2 3 & 4 10 6 2 3 4 & 13 11 9 1 1 12 & 13 9 7 1 3 15 & 17 10 9 1 1   Table 4: Number of experts out of 11 who rated each pair of guidelines as diferent in meaning and distinguishable.   synthesis can facilitate further research.",
+        "score": 0.5838987121922447,
+        "source": "021 - Guidelines for Human-AI Interaction.pdf",
+        "page": 12
+      },
+      {
+        "text": "Future work could examine the uses and value of these guidelines at various stages of design. We recognize that there is a tradeof between generality   and specialization, and that these guidelines might not ade- quately address all types of AI-infused systems. For example, we reported that some guidelines do not directly apply to AI systems that lack graphical user interfaces (e.g., voice-based virtual assistants and activity trackers). Additional guidelines may be necessary to help designers and developers create intuitive and efective products with these properties or in these product categories. Likewise, specialized guidelines may be required in certain high-risk or highly regulated areas such as semi-autonomous vehicles, robot-assisted surgery, and fnancial systems. We hope the 18 guidelines presented here and their validation process stimulate and inform future research into the development of domain-specifc guidance. Our work also intentionally focused on AI design guide-   lines that we believed could be easily evaluated by inspection of a system’s interface. For example, we excluded broad prin- ciples such as \"build trust\", and focused instead on specifc and observable guidelines that are likely to contribute to building trust. Previous work, however, has proposed guide- lines that impact the usability of AI-infused systems but must   CHI 2019 Paper CHI 2019, May 4–9, 2019, Glasgow, Scotland, UK   Paper 3 Page 11be considered when constructing the AI model.",
+        "score": 0.5523172913183865,
+        "source": "021 - Guidelines for Human-AI Interaction.pdf",
+        "page": 11
+      },
+      {
+        "text": "Help the user understand what the AI system is capable of doing. G2: Set expectations of quality. Help the user understand what level of performance the AI system is capable of delivering. Phase 4: Expert evaluation of revisions G1: Make clear what the system can do. Help the user understand what the AI system is capable of doing. G2: Make clear how well the system can do what it can do. Help the user understand how often the AI system may make mistakes.   Table 3: Evolution of Guidelines 1 and 2.   the guidelines were applied to AI-infused products across 10 product categories. These eforts provide evidence for the relevance of the guidelines across a wide range of common AI-infused systems. In terms of utility, we anticipate the guidelines will be useful to evaluate existing products and emerging design ideas. Our evaluation methods show that the guidelines lend themselves well to usability inspection methods such as heuristic evaluation. Future work could examine the uses and value of these guidelines at various stages of design. We recognize that there is a tradeof between generality   and specialization, and that these guidelines might not ade- quately address all types of AI-infused systems. For example, we reported that some guidelines do not directly apply to AI systems that lack graphical user interfaces (e.g., voice-based virtual assistants and activity trackers).",
+        "score": 0.550181230846835,
+        "source": "021 - Guidelines for Human-AI Interaction.pdf",
+        "page": 11
+      },
+      {
+        "text": "For over 20 years, the human-computer interaction (HCI) community has proposed principles, guidelines, and strate- gies for designing user interfaces and interaction for appli- cations employing AI inferences (e.g., [16, 17, 33]). However, the variability of AI designs (e.g., varying capabilities and interaction styles of commercial conversational agents im- pacting user engagement and usability [26]) and high-profle reports of failures, ranging from humorous and embarrassing (e.g., autocompletion errors [8]) to more serious harm when users cannot efectively understand or control an AI system (e.g., collaboration with semi-autonomous cars [41]), show that designers and developers continue to struggle with cre- ating intuitive and efective AI-infused systems. Ongoing advances in AI technologies will generate a stream of chal- lenges and opportunities for the HCI community. While such developments will require ongoing studies and vigilance, we also see value in developing reusable guidelines that can be shared, refned, and debated by the HCI community. The de- velopment and use of such shared guidelines can help with the design and evaluation of AI-infused systems that people can understand, trust, and can engage with efectively. In this work, we synthesize over 20 years of learning in   AI design into a small set of generally applicable design guidelines for human-AI interaction.",
+        "score": 0.5482522246705227,
+        "source": "021 - Guidelines for Human-AI Interaction.pdf",
+        "page": 2
+      },
+      {
+        "text": "Guidelines for Human-AI Interaction. In CHI Con- ference on Human Factors in Computing Systems Proceedings (CHI 2019), May 4–9, 2019, Glasgow, Scotland Uk. ACM, New York, NY, USA, 13 pages. https://doi.org/10.1145/3290605.3300233   1 INTRODUCTION   Advances in artifcial intelligence (AI) are enabling develop- ers to integrate a variety of AI capabilities into user-facing systems. For example, increases in the accuracy of pattern recognition have created opportunities and pressure to inte- grate speech recognition, translation, object recognition, and face recognition into applications. However, as automated inferences are typically performed under uncertainty, often producing false positives and false negatives, AI-infused sys- tems may demonstrate unpredictable behaviors that can be disruptive, confusing, ofensive, and even dangerous. While some AI technologies are deployed in explicit, interactive uses, other advances are employed behind the scenes in proactive services acting on behalf of users such as auto- matically fltering content based on inferred relevance or importance. While such attempts at personalization may be delightful when aligned with users’ preferences, automated fltering and routing can be the source of costly information hiding and actions at odds with user goals and expectations.   AI-infused systems1 can violate established usability guide- lines of traditional user interface design (e.g., [31, 32]).",
+        "score": 0.5475658811806801,
+        "source": "021 - Guidelines for Human-AI Interaction.pdf",
+        "page": 1
+      }
+    ],
+    "sources": [
+      "021 - Guidelines for Human-AI Interaction.pdf",
+      "021 - Guidelines for Human-AI Interaction.pdf",
+      "021 - Guidelines for Human-AI Interaction.pdf",
+      "021 - Guidelines for Human-AI Interaction.pdf",
+      "021 - Guidelines for Human-AI Interaction.pdf"
+    ]
+  }
+}

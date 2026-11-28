@@ -1,0 +1,7 @@
+{
+  "test": "missing_messages",
+  "route": "/v1/chat/completions",
+  "status_code": 400,
+  "latency_seconds": 1.43,
+  "error_detail_excerpt": "{'message': 'messages must contain a user message'}"
+}

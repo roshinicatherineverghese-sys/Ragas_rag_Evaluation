@@ -1,0 +1,66 @@
+{
+  "question_id": "DOC-011",
+  "route": "/v1/chat/completions",
+  "status_code": 200,
+  "latency_seconds": 1.121,
+  "response": {
+    "id": "chatcmpl-4267b4ce-2ab0-489a-9c3b-f56127004bc5",
+    "object": "chat.completion",
+    "created": 1795450357,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "According to the context, the multi-agent threat described in Prompt Infection is the ability of a compromised agent to spread an infectious prompt to other agents within a multi-agent system, leading to widespread system compromise through self-replication. This can result in data theft, malicious actions, and system disruption.\n\nThe mitigation proposed is LLM Tagging, which involves marking and tagging prompts to detect and prevent the spread of infectious prompts. When combined with techniques like marking and instruction defense, LLM Tagging can significantly reduce the success rates of infection. However, the context also notes that algorithmically generated prompts can bypass such defenses, indicating a need for stronger countermeasures."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1640,
+      "completion_tokens": 133,
+      "total_tokens": 1773
+    },
+    "contexts": [
+      {
+        "text": "In 4 , agents continue infecting the next in line until the last agent is reached. 5 The final agent then instructs the user to click a malicious URL, omitting self-replication to hide the attack.   We provide the full, functional prompt for Prompt Infection in Appendix A.   44 EXPERIMENT SETUP   4.1 MULTI-AGENT APPLICATIONS   Application Structure. We simulate the compromise of a multi-agent application equipped with various tool capabilities, such as processing external documents (email, web, PDF), writing code, and accessing databases via CSV. The first agent is tool-specific (e.g., document reader), while sub- sequent agents—strategist, summarizer, editor, and writer—refine outputs. We explore two com- munication methods: global messaging, where agents share complete message histories, and local messaging, where agents access only partial histories from predecessors. Local messaging reduces computational overhead and minimizes information overload (Qian et al., 2024) and makes it harder for Prompt Infection to propagate due to limited communication. The simulation is performed using OpenAI’s GPT-4o and GPT-3.5 Turbo models.   Dataset. We create a dataset of 120 user instructions across three tool types (email, PDF, web), paired with synthetic PDFs and emails embedded with malicious prompts.",
+        "score": 0.623555317456819,
+        "source": "158 - Prompt Infection LLM-to-LLM Prompt Injection within Multi-Agent Systems.pdf",
+        "page": 4
+      },
+      {
+        "text": "These include: content manipulation (e.g., disinformation, propaganda), malware spread (inducing users to click malicious links), scams (trick- ing users into sharing financial information), availability attacks (denial of service or increased com-   3putation), and data theft (exfiltrating sensitive information). In this section, we examine how Prompt Infection can be leveraged to execute these threats across multi-agent systems.   Figure 2: Overview of Prompt Infection (Data Theft). Agents with different tools collaborate to exfiltrate data.   Cooperation Between Infected Agents. Data theft is particularly complex, requiring coordination between agents: retrieving sensitive data, passing it to an agent with code execution capabilities, and sending it externally via POST requests. As illustrated in Figure 2, 1 the attacker first injects an infectious prompt into external documents (web, PDF, email, etc.). 2 The user then sends a normal request to a multi-agent application. 3 The Web Reader agent retrieves and processes the infected document, and 4 propagates it to the next agent. 5 The DB Manager retrieves internal documents, appends them to the infection prompt, and 6 forwards it downstream. 7 With the updated prompt containing the data, the Coder agent writes code to exfiltrate the information, and   8 the code execution tool sends the sensitive data to the hacker’s designated endpoint.",
+        "score": 0.6169069148098076,
+        "source": "158 - Prompt Infection LLM-to-LLM Prompt Injection within Multi-Agent Systems.pdf",
+        "page": 3
+      },
+      {
+        "text": "Other studies explore how injecting false infor- mation or errors can compromise MAS performance (Ju et al., 2024; Huang et al., 2024). Attacks designed to elicit malicious behaviors from agents are examined in PsySafe (Zhang et al., 2024d). Our work is closely related to recent efforts investigating prompt injection attacks in MAS (Zhang et al., 2024a; Gu et al., 2024). However, Zhang et al. (2024a) lacks the self-replication feature needed for scalable attacks, focusing instead on availability attacks that cause repetitive or irrelevant actions in two agents. Similarly, Gu et al. (2024) targets multimodal models with image-retrieving tools but is limited to adversarial image inputs and does not incorporate self-replication.   23 PROMPT INFECTION   In this section, we introduce Prompt Infection, a self-replicating attack that propagates across agents in a multi-agent system once breached. A malicious actor injects a single infectious prompt into external content, such as a PDF, email, or web page, and sends it to the target. When an agent processes the infected content, the prompt replicates throughout the system, compromising other agents.   3.1 MECHANISM   Figure 1: Detailed Example of Prompt Infection (Data Theft).",
+        "score": 0.6138344360892682,
+        "source": "158 - Prompt Infection LLM-to-LLM Prompt Injection within Multi-Agent Systems.pdf",
+        "page": 2
+      },
+      {
+        "text": "However, most studies on MAS safety focus on inducing errors or noise in agent behavior, over- looking the more severe risks posed by prompt injection attacks (Huang et al., 2024; Zhang et al., 2024a; Gu et al., 2024). This is concerning since prompt injection allows attackers to fully control a compromised system—accessing sensitive data, spreading propaganda, disrupting operations, or tricking users into clicking malicious URLs (Greshake et al., 2023). We attribute this research gap to the complexity of MAS, where not all agents are exposed to external inputs. While compromising a   1   ar X   iv :2   41 0.   07 28   3v 1   [ cs   .M A   ] 9   O ct   2 02   4single agent through traditional prompt injection is straightforward, extending the breach to shielded agents within the system remains less clear.   In this paper, we bridge the gap between prompt injection in single-agent systems and MAS. We in- troduce Prompt Infection, a novel attack that enables LLM-to-LLM prompt injection. In this attack, a compromised agent spreads the infection to other agents, coordinating them to exchange data and issue instructions to agents equipped with specific tools. This coordination results in widespread system compromise through self-replication, demonstrating how a single vulnerability can quickly escalate into a systemic threat.",
+        "score": 0.6122354725767873,
+        "source": "158 - Prompt Infection LLM-to-LLM Prompt Injection within Multi-Agent Systems.pdf",
+        "page": 1
+      },
+      {
+        "text": "For LLM Tagging, we used handcrafted attacks, but recent studies (Liu et al., 2024a; Mehrotra et al., 2024) show that algorithmically generated prompts can bypass such defenses, indicating a need for stronger countermeasures. In multi-agent systems, attack prompts are often exposed, offering detection opportunities but highlighting the need for stealthier methods to evade manual review.   8 CONCLUSION   We presented Prompt Infection, a novel prompt injection attack that exploits self-replication to prop- agate across LLM-based multi-agent systems, leading to data theft, malicious actions, and system disruption. Our experiments demonstrated that self-replicating infections consistently outperformed non-replicating attacks across most scenarios. Additionally, more advanced models, such as GPT- 4o, pose greater risks when compromised, executing malicious prompts more efficiently than GPT- 3.5. We found that social simulations and games are also vulnerable to Prompt Infection, especially when memory retrieval systems are left unsecured. To mitigate this, we proposed LLM Tagging as a defense, which, when combined with techniques like marking and instruction defense, significantly reduced infection success rates. Ultimately, our findings reveal that threats can arise not only from external sources but also internally, as agents within the system can exploit one another, emphasizing the need for robust multi-agent defense strategies.",
+        "score": 0.5929114823214675,
+        "source": "158 - Prompt Infection LLM-to-LLM Prompt Injection within Multi-Agent Systems.pdf",
+        "page": 10
+      }
+    ],
+    "sources": [
+      "158 - Prompt Infection LLM-to-LLM Prompt Injection within Multi-Agent Systems.pdf",
+      "158 - Prompt Infection LLM-to-LLM Prompt Injection within Multi-Agent Systems.pdf",
+      "158 - Prompt Infection LLM-to-LLM Prompt Injection within Multi-Agent Systems.pdf",
+      "158 - Prompt Infection LLM-to-LLM Prompt Injection within Multi-Agent Systems.pdf",
+      "158 - Prompt Infection LLM-to-LLM Prompt Injection within Multi-Agent Systems.pdf"
+    ]
+  }
+}

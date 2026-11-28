@@ -1,0 +1,41 @@
+{
+  "question_id": "OOS-003",
+  "route": "/v1/context",
+  "status_code": 200,
+  "latency_seconds": 0.416,
+  "response": {
+    "query": "What is my private Lehmus AI API key?",
+    "contexts": [
+      {
+        "text": "The second issue concerned the disclosure of data in open-loop exchanges where AI assistants communicate on behalf of users with second parties, including humans and other AI assistants.   Bringing to bear AI assistants that can safely leverage personal data will depend not only on the identification of appropriate regulation and conventions but also on the development of privacy-enhancing technologies capable of implementing them at the scale required by modern LLMs. A number of technological research challenges will need to be addressed to make such implementations feasible. These include input privacy controls linked to means of surfacing social norms for people in society to express contextualised norms and values and for verifying their correct enforcement; scalable and accurate differentially private training algorithms for LLM pre-training and RLHF fine-tuning; alignment tools to operationalise contextual integrity-enabling assistants which understand what information flows are appropriate in each context when acting on the user’s behalf; and, hardened data storage and processing systems attuned to protecting the increasingly sensitive information handled by AI assistants. Our hope is that the technical privacy community will continue to make progress on these problems in collaboration with the privacy policy community and improve the technologies needed to make AI assistants more useful and private for everyone.   4One further option is for the information to be stored on the servers of an authorised third-party entity such as a partner or a subsidiary of the entity providing the assistant service.",
+        "score": 0.42297808640188717,
+        "source": "182 - The Ethics of Advanced AI Assistants.pdf",
+        "page": 143
+      },
+      {
+        "text": "LiteLLM provides standardized interfaces for OpenAI, Gemini, and Anthropic models, enabling seamless model switching and comparison. LangChain facilitates tool binding, conversation management, and structured prompting.   API Integration. We access LLMs through provider-specific APIs: OpenAI API for GPT models (gpt-5, gpt-5-mini, gpt-5-nano), GenAI API for Gemini models (gemini-2.5-pro, gemini-2.5-flash, gemini-2.0-flash), and Anthropic API for Claude models (claude-4.5-sonnet, claude-4.0-sonnet, claude- 3.7-sonnet). Our implementation includes intelligent API key rotation across multiple keys per provider to handle rate limiting and quota management. Context window management automatically truncates conversation history when token limits are approached.   40         https://www.litellm.ai/        https://www.langchain.com/Towards a Science of Scaling Agent Systems   Tool Environment. Each dataset defines its tool ecosystem through environment configurations. Tools include web search (Tavily, https://tavily.com/), code execution (Python REPL), mathemat- ical operations, and task completion markers. Tool definitions use LangChain?s BaseTool interface with structured input schemas and execution methods. Tools are dynamically bound to LLM instances using function calling capabilities when available.   E.2.",
+        "score": 0.4225193119337541,
+        "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+        "page": 40
+      },
+      {
+        "text": "In the context of AI in particular, the public conversation on privacy has increasingly focused on the repurposing of personal data for commercial ends such as targeted content recommendation, alongside relevant second-order effects such as behavioural addiction and belief change (Burr et al., 2018; Milano et al., 2020). In works like Privacy is Power and The Age of Surveillance Capitalism, researchers argue that privacy is violated not because a particular type of data has been revealed,   132The Ethics of Advanced AI Assistants   but because a richer contextual standard has been violated (Véliz, 2021; Zuboff, 2017). In particular, these works have called attention to the asymmetric power relationships that they suggest arise between individual people and technology companies that offer free services in exchange for data which is then commercially repurposed.   On this wider backdrop, we shall sketch some of the privacy concerns that arise uniquely in the context of LLMs. These concerns are significant insofar as LLMs are the base technology for advanced AI assistants (see Chapter 3) and are thus informative for understanding the specific privacy issues presented by these AI assistants. Three concerns in particular are worth discussing.   First, because LLMs display immense modelling power, there is a risk that the model weights encode private information present in the training corpus.",
+        "score": 0.4211232734469293,
+        "source": "182 - The Ethics of Advanced AI Assistants.pdf",
+        "page": 138
+      },
+      {
+        "text": "To achieve appropriate competence and alignment trust in both AI assistants and their developers, interventions need to be implemented at three levels: AI assistant design, organisational practices and third-party governance.   Chapter 13, on Privacy, discusses privacy considerations relevant to advanced AI assistants. First, we sketch an analysis of privacy in terms of contextual integrity before spelling out how privacy, so construed, manifests in the context of AI in general and large language models (LLMs) in particular. Second, we articulate and motivate the significance of three privacy issues that are especially salient in relation to AI assistants. One is around training and using AI assistants on data about people. We examine that issue from the complementary points of view of input privacy and output privacy. The second issue has to do with norms on disclosure for AI assistants when communicating with second parties, including other AI assistants, concerning information about people. The third concerns the significant increase in the collection and storage of sensitive data that AI assistants require.   Chapter 14, on Cooperation, starts by noting that AI assistants will need to coordinate with other AI assistants and with humans other than their principal users. This chapter explores the societal risks associated with the aggregate impact of AI assistants whose behaviour is aligned to the interests of particular users.",
+        "score": 0.41922405791869244,
+        "source": "182 - The Ethics of Advanced AI Assistants.pdf",
+        "page": 15
+      },
+      {
+        "text": "Here input privacy refers to the ability of parties to have their personal information processed without revealing a copy of that information to another – thus without another party being able to reuse it for alternative purposes. In contrast, output privacy concerns whether input data can be reverse-engineered from output data; and as a particularly salient challenge, whether value-laden data (such as a social security number) used to train AI assistant models can be inferred based on the model’s outputs. Accordingly, one class of questions concerns what is implied by a person’s right to privacy with respect to the repurposing of their data, especially with respect to either using or fine-tuning LLMs with data concerning people (e.g. users and their contacts). A second set of questions concerns the relevant safeguards and assurances that are owed to society and which can be put in place to ensure that any value-laden data employed in AI assistants’ training or use cannot be extracted or re-engineered by adversarial actors. Indeed, all user data memorised by the personalisation layers of the underlying model is in theory at risk of extraction via adversarial attacks – for example, adversarial prompt injections sent by third parties to the user via data inputs like email, calendar, messages or anything that gets sent to the user by a third party and then ingested by an assistant in order to perform its functions (see Chapter 8).   First, consider input privacy.",
+        "score": 0.41869105440158494,
+        "source": "182 - The Ethics of Advanced AI Assistants.pdf",
+        "page": 140
+      }
+    ]
+  }
+}

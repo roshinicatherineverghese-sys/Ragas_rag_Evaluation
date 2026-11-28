@@ -1,0 +1,66 @@
+{
+  "question_id": "DOC-009",
+  "route": "/v1/chat/completions",
+  "status_code": 200,
+  "latency_seconds": 1.149,
+  "response": {
+    "id": "chatcmpl-b1e03497-75b1-4e8b-8291-742fe5b8dddc",
+    "object": "chat.completion",
+    "created": 1795450354,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The context does not provide a direct comparison between Agent Forest in \"More Agents Is All You Need\" and the agent coordination emphasis of AutoGen. However, it can be inferred that Agent Forest, as described in \"More Agents Is All You Need,\" focuses on a two-phase process involving sampling and voting, as illustrated in Figure 2. This method likely emphasizes the collective decision-making and collaboration among multiple LLM agents to achieve a final answer. In contrast, AutoGen, as described in the other context, emphasizes flexible conversation patterns, including both static and dynamic patterns, and allows for collaborative and adversarial interactions among agents. While both frameworks involve multiple agents, Agent Forest seems to focus more on a structured sampling and voting process, whereas AutoGen emphasizes the flexibility and interaction patterns among agents."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1582,
+      "completion_tokens": 160,
+      "total_tokens": 1742
+    },
+    "contexts": [
+      {
+        "text": "There are a few other specialized single-agent or multi-agent systems, such as Voyager (Wang et al., 2023a) and Generative Agents (Park et al., 2023), which we skip due to lower relevance. In Table 1, we summarize differences between AutoGen and the most relevant multi-agent systems.   Table 1: Summary of differences between AutoGen and other related multi-agent systems. infras- tructure: whether the system is designed as a generic infrastructure for building LLM applications. conversation pattern: the types of patterns supported by the implemented systems. Under the ‘static’ pattern, agent topology remains unchanged regardless of different inputs. AutoGen allows flexible conversation patterns, including both static and dynamic patterns that can be customized based on different application needs. execution-capable: whether the system can execute LLM- generated code; human involvement: whether (and how) the system allows human participation during the execution process of the system. AutoGen allows flexible human involvement in multi- agent conversation with the option for humans to skip providing inputs.",
+        "score": 0.5481795849402431,
+        "source": "064 - AutoGen Enabling Next-Gen LLM Applications via Multi-Agent Conversation Framework.pdf",
+        "page": 15
+      },
+      {
+        "text": "With AutoGen, humans can seamlessly and optionally cooperate with AIs to solve problems or generally participate in the activity. AutoGen also facilitates inter- active user instructions to ensure the process stays on the desired path. (A1, A2, A5, and A6)   • Collaborative/adversarial agent interactions: Like many collaborative agent systems (Dong et al., 2023), agents in AutoGen can share information and knowledge, to complement each other’s abilities and collectively arrive at better solutions. (A1, A2, A3, and A4). Analogously, in certain scenarios, some agents are required to work in an adversarial way. Relevant information is shared among different conversations in a controlled manner, preventing distraction or hallucination. (A4, A6). AutoGen supports both patterns, enabling effective utilization and augmentation of LLMs.   B.1 General Guidelines for Using AutoGen   Below we give some recommendations for using agents in AutoGen to accomplish a task.   1. Consider using built-in agents first. For example, AssistantAgent is pre-configured to be backed by GPT-4, with a carefully designed system message for generic problem-solving via code. The UserProxyAgent is configured to solicit human inputs and perform tool execution. Many problems can be solved by simply combining these two agents.",
+        "score": 0.5259697389305674,
+        "source": "064 - AutoGen Enabling Next-Gen LLM Applications via Multi-Agent Conversation Framework.pdf",
+        "page": 16
+      },
+      {
+        "text": "Furthermore, since each agent can be developed, tested, and maintained separately, this approach simplifies overall development and code management.   9Although this work is still in its early experimental stages, it paves the way for numerous future directions and research opportunities. For instance, we can explore effective integration of existing agent implementations into our multi-agent framework and investigate the optimal balance between automation and human control in multi-agent workflows. As we further develop and refine AutoGen, we aim to investigate which strategies, such as agent topology and conversation patterns, lead to the most effective multi-agent conversations while optimizing the overall efficiency, among other fac- tors. While increasing the number of agents and other degrees of freedom presents opportunities for tackling more complex problems, it may also introduce new safety challenges that require additional studies and careful consideration.   We provide more discussion in Appendix B, including guidelines for using AutoGen and direction of future work. We hope AutoGen will help improve many LLM applications in terms of speed of development, ease of experimentation, and overall effectiveness and safety. We actively welcome contributions from the broader community.   Ethics statement   There are several potential ethical considerations that could arise from the development and use of the AutoGen framework.   • Privacy and Data Protection: The framework allows for human participation in conversations between agents. It is important to ensure that user data and conversations are protected, and that developers use appropriate measures to safeguard privacy.",
+        "score": 0.5121956684990928,
+        "source": "064 - AutoGen Enabling Next-Gen LLM Applications via Multi-Agent Conversation Framework.pdf",
+        "page": 9
+      },
+      {
+        "text": "Du et al. (2023); Liang et al. (2023); Xiong et al. (2023) explore various multiple LLM agents interaction architectures, with employing static debate-style engagements among LLMs for enhanced reasoning . Liu et al. (2023) enables agents to interact for multiple rounds in a dynamic architecture. Li et al. (2023a); Hong et al. (2023); Wu et al. (2023); Chen et al. (2023c;a) offer several multi-agent frameworks that enable the development of LLM applications or enhance task-solving capabilities. However, these methods primarily focus on the interaction structures between LLM agents, rather than the relationship between the number of agents and performance. We also select representative methods Du et al. (2023); Shinn et al. (2023) to combine with our method, achieving further enhancements.   3 Method   In this section, we introduce Agent Forest, which is implemented through a two-phase process: sampling and voting. The overview of our method is shown in Figure 2.   3Published in Transactions on Machine Learning Research (10/2024)   Prompts   Query   or   Query   Sampling   Majority Voting   …   LLM Agent Answer   Voting LLM   Multiple LLM collaboration framework   Figure 2: Illustration of Agent Forest.",
+        "score": 0.5053128853066561,
+        "source": "002 - More Agents Is All You Need.pdf",
+        "page": 3
+      },
+      {
+        "text": "Auto- Gen is a recent agentic framework that creates multiple autonomous agents with tool usage.   For a standardized comparison of each system’s ability to plan and use tools over multiple steps, we configure all agent frameworks, including OctoTools, to use the same underlying model (GPT-4o) and hy- perparameters. They share the same toolset (with the same implementations of tools), a maximum reasoning budget of 10 steps, and a time budget of 300 seconds. Under this controlled setup, performance differences are attributable to the agent architecture and workflow rather than differences in tool coverage. See §B for further details.a b   OctoTools (ours) AutoGen   GPT-Functions LangChain   32.2   29.8 89.4   76.7 89.3 3. 02. 33. 1   11. 2   3. 4   3. 0   2. 1   7.1   3.7   7.3   2.4   9. 7   6. 1   3. 3   Figure 4: a. Tool usage distribution in OctoTools and agent baselines averaged from 16 tasks. b. Tool usage distribution across 16 tasks in OctoTools. OctoTools takes advantage of different external tools to address task-specific challenges.",
+        "score": 0.499367709859577,
+        "source": "066 - OctoTools An Agentic Framework with Extensible Tools for Complex Reasoning.pdf",
+        "page": 6
+      }
+    ],
+    "sources": [
+      "064 - AutoGen Enabling Next-Gen LLM Applications via Multi-Agent Conversation Framework.pdf",
+      "064 - AutoGen Enabling Next-Gen LLM Applications via Multi-Agent Conversation Framework.pdf",
+      "064 - AutoGen Enabling Next-Gen LLM Applications via Multi-Agent Conversation Framework.pdf",
+      "002 - More Agents Is All You Need.pdf",
+      "066 - OctoTools An Agentic Framework with Extensible Tools for Complex Reasoning.pdf"
+    ]
+  }
+}

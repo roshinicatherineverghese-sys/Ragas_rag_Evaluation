@@ -1,0 +1,31 @@
+Offline LiteratureExplorer summary — generated only from saved data
+The pilot/batch is not an unbiased estimate of full collection performance.
+
+RAGAS BY QUESTION TYPE
+ comparison: n=8
+   context_precision: n=8, mean=0.501
+   context_recall: n=8, mean=0.812
+   answer_relevancy: n=8, mean=0.844
+   faithfulness: n=8, mean=0.875
+ complex: n=6
+   context_precision: n=6, mean=0.871
+   context_recall: n=6, mean=0.925
+   answer_relevancy: n=6, mean=0.973
+   faithfulness: n=6, mean=0.967
+ explanatory: n=10
+   context_precision: n=10, mean=0.890
+   context_recall: n=10, mean=0.975
+   answer_relevancy: n=10, mean=0.960
+   faithfulness: n=10, mean=1.000
+ factual: n=8
+   context_precision: n=8, mean=0.849
+   context_recall: n=8, mean=0.812
+   answer_relevancy: n=8, mean=0.963
+   faithfulness: n=8, mean=1.000
+
+CACHED ENDPOINT LATENCY BY ROUTE
+ /v1/chat/completions: n=35; median=1.135; min=0.649; max=2.430; approx_p90=1.472; HTTP counts={'200': 35}
+ /v1/context: n=35; median=0.385; min=0.292; max=2.072; approx_p90=0.454; HTTP counts={'200': 35}
+ Unique retrieved source file names in saved responses: 35
+
+Caveats: cached collection only; cold/warm cache not controlled; small samples and serial requests limit latency inference. Distinct retrieved filenames do not establish full 182-entry document coverage.

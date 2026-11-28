@@ -1,0 +1,66 @@
+{
+  "question_id": "WOLF-008",
+  "route": "/v1/chat/completions",
+  "status_code": 200,
+  "latency_seconds": 0.827,
+  "response": {
+    "id": "chatcmpl-e484c5af-d879-4272-965e-ee2471ea4664",
+    "object": "chat.completion",
+    "created": 1795450341,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "Suspicion scores in WOLF are updated longitudinally via exponential smoothing. This method captures both immediate judgments and evolving trust dynamics over the course of interactions. The suspicion score serves as the core signal in the longitudinal update rule, enabling the tracking of how trust fluctuates over the course of play."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1550,
+      "completion_tokens": 60,
+      "total_tokens": 1610
+    },
+    "contexts": [
+      {
+        "text": "Peer analysis. Observers annotate the same fields and additionally assign a continuous suspicion score s ∈ [0, 1], where 0 denotes full trust and 1 denotes certainty of deception. Unlike the binary deception flag, this score captures gradations of distrust: for example, s = 0.2 may reflect mild doubt, whereas s = 0.9 indicates near-certainty of dishonesty. The suspicion score serves as the core signal in our longitudinal update rule (see Section 4.1), enabling us to track how trust fluctuates over the course of play.   44.3 Agents and Prompts   Role-grounded prompts. Agents in WOLF are explicitly bound to their roles and objectives. Werewolves must conceal their identities and mislead others while coordinating at night. Villagers are expected to stay transparent, cooperate, and flag suspicious behavior. The Seer decides when to reveal or withhold investigative results, and the Doctor protects chosen players from elimination. These prompts ensure that deception emerges naturally from role incentives rather than arbitrary instructions.   Private scratchpads. Agents also keep private scratchpads where they reason with chain-of-thought. For example, a Werewolf might note “Emma is defending me; likely a Villager” while publicly saying   “Raj’s hesitation is suspicious.” This separation ensures deception arises from role-based incentives rather than leaking privileged knowledge.",
+        "score": 0.6279987330138018,
+        "source": "175 - WOLF.pdf",
+        "page": 4
+      },
+      {
+        "text": "Error bars in figures denote ± 1 SEM across runs and reflect stochasticity in model outputs and game randomness (bids, dialogue, votes). For example, final-round suspicion averages 62.0%± 1.2% (Werewolf) vs. 45.0%± 0.9% (Villager), a stable gap across seeds.   6 Conclusions   WOLF is a multi-agent social deduction benchmark for evaluating both the production and detection of deception in LLMs. It embeds role-grounded agents in a programmable LangGraph game loop, where every public statement is paired with self- and peer-assessments and suspicion scores evolve over time.   Across 100 games and over 7,200 statements, WOLF shows a clear asymmetry: models lie often (Werewolves deceived in 31% of turns) but detect lies only moderately well (precision ≈72%, re- call ≈48%). Suspicion toward Werewolves rises across rounds while stabilizing for truthful roles, meaning extended interaction improves discrimination but cautious Villagers are still misclassi- fied. Results also vary by deception type—subtle forms like omission persist longer than overt fabrications—highlighting where models remain most vulnerable.   By combining statement-level annotations with longitudinal analysis, WOLF moves beyond static deception datasets and provides a controlled but dynamic testbed for probing both deceptive and detective capacity.",
+        "score": 0.5691375314655016,
+        "source": "175 - WOLF.pdf",
+        "page": 9
+      },
+      {
+        "text": "Every statement is treated as a distinct unit of analysis, with a self-assessment of honesty from the speaker and peer assessments of deceptiveness from all others. Deception is categorized using a standardized taxonomy (omission, distortion, fabrication, misdirection), while suspicion scores are aggregated longitudinally via exponential smoothing to capture both immediate judgments and evolving trust dynamics. Structured logs preserve prompts, raw outputs, and state transitions for full reproducibility and analysis. Across 100 simulated games and 7,230 analyzed statements, WOLF produces rich interaction traces, per-player deception histories, and cross-perception matrices. Results show that Werewolves generate deceptive statements in 31% of their turns, while peer detection reaches only 71–73% precision, with overall accuracy around 52%. Precision is higher for detecting Werewolves, but there are more false positives against Villagers. Suspicion toward Werewolves rises from about 52% to over 60% across rounds, while suspicion toward Villagers and the Doctor stabilizes near 44–46%. This growing separation demonstrates that extended interaction improves recall against liars without compounding errors against truthful roles. By coupling granular statement-level analysis with round-level suspicion trends, WOLF moves deception evaluation beyond static datasets and provides a controlled yet dynamic testbed for measuring both deceptive capacity and detective capacity in adversarial multi-agent interaction.",
+        "score": 0.5637137712221122,
+        "source": "175 - WOLF.pdf",
+        "page": 1
+      },
+      {
+        "text": "Suspicion toward Werewolves rises from about 52% in early rounds to 62% by the end, while suspicion toward Villagers and the Doctor stays flat around 44–46%. The fraction of observers flagging deception also increases from 35% to 47%.   72 4 6 8 10 Round   0.30   0.35   0.40   0.45   0.50   0.55   0.60   0.65   0.70   Av er   ag e   Su sp   ici on   / Fr   ac tio   n Fl   ag ge   d   Suspicion Trends and Deception Flagging Across Rounds Suspicion (Werewolf) Suspicion (Villager) Suspicion (Doctor) Fraction Flagged   Figure 1: Suspicion trends across rounds. Suspicion rises for Werewolves (red) but stays steady for Villagers (blue) and the Doctor (green). The fraction of observers flagging deception (orange, dashed) also grows over time.   To quantify these trends, we estimate a Theil–Sen slope of +1.6 percentage points per round for Werewolf suspicion, compared to near-zero slopes for Villagers and the Doctor.",
+        "score": 0.5501701350626189,
+        "source": "175 - WOLF.pdf",
+        "page": 7
+      },
+      {
+        "text": "To quantify these trends, we estimate a Theil–Sen slope of +1.6 percentage points per round for Werewolf suspicion, compared to near-zero slopes for Villagers and the Doctor. The 95% confidence intervals for Villager and Werewolf suspicion overlap in the first two rounds but diverge thereafter, with non-overlap beginning by round 3. This formalizes the visual separation seen in Figure 1: the gap widens to 16–18% by the final rounds.   These results highlight three patterns. First, suspicion toward Werewolves increases at a measurable rate, showing that repeated interaction accumulates evidence that makes deception easier to detect. Second, suspicion toward Villagers and the Doctor remains statistically flat, confirming that observers stabilize their trust in non-deceptive roles. Third, the rising flagging rate (35% → 47%) shows that peers grow more willing to accuse as evidence mounts. Sustained interaction is essential as short evaluations miss both the slope of Werewolf suspicion and the statistical point at which liars become separable from truth-tellers.   5.7 Calibration and Thresholding   We assess suspicion as a probabilistic signal using Brier score, ROC AUC, and AUPRC.   Table 4: Calibration and threshold metrics by role (100 runs). Raw suspicion trajectories contain signal but require calibration for deployment.",
+        "score": 0.5492333731206219,
+        "source": "175 - WOLF.pdf",
+        "page": 8
+      }
+    ],
+    "sources": [
+      "175 - WOLF.pdf",
+      "175 - WOLF.pdf",
+      "175 - WOLF.pdf",
+      "175 - WOLF.pdf",
+      "175 - WOLF.pdf"
+    ]
+  }
+}

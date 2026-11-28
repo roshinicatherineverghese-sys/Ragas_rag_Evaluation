@@ -1,0 +1,23 @@
+[
+  {
+    "test": "empty_query",
+    "route": "/v1/context",
+    "status_code": 400,
+    "latency_seconds": 0.892,
+    "error_detail_excerpt": "{'message': 'body must contain a query'}"
+  },
+  {
+    "test": "missing_query",
+    "route": "/v1/context",
+    "status_code": 400,
+    "latency_seconds": 0.144,
+    "error_detail_excerpt": "{'message': 'body must contain a query'}"
+  },
+  {
+    "test": "malformed_json",
+    "route": "/v1/context",
+    "status_code": 502,
+    "latency_seconds": 0.637,
+    "error_detail_excerpt": "Non-JSON response; body not retained"
+  }
+]

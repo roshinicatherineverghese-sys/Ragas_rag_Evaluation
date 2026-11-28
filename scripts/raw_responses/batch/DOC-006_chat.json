@@ -1,0 +1,66 @@
+{
+  "question_id": "DOC-006",
+  "route": "/v1/chat/completions",
+  "status_code": 200,
+  "latency_seconds": 1.361,
+  "response": {
+    "id": "chatcmpl-d46a0a82-bbfc-4f99-a060-f673e7a61c9b",
+    "object": "chat.completion",
+    "created": 1795450350,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "AI Agents That Matter argues that agent benchmarks should measure more than accuracy because the current focus on accuracy alone leads to needlessly complex and costly agents. This narrow focus has caused the community to reach mistaken conclusions about the sources of accuracy gains. By jointly optimizing accuracy and cost, the paper demonstrates that simpler and more cost-effective agents can be developed that maintain or even improve accuracy. This approach aims to create agents that are not only accurate but also practical and efficient for real-world applications."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1483,
+      "completion_tokens": 97,
+      "total_tokens": 1580
+    },
+    "contexts": [
+      {
+        "text": "AI Agents That Matter   Sayash Kapoor∗, Benedikt Stroebl∗, Zachary S. Siegel, Nitya Nadgir, Arvind Narayanan   Princeton University July 2, 2024   Abstract   AI agents are an exciting new research direction, and agent development is driven by benchmarks. Our analysis of current agent benchmarks and evaluation practices reveals several shortcomings that hinder their usefulness in real-world applications. First, there is a narrow focus on accuracy without attention to other metrics. As a result, SOTA agents are needlessly complex and costly, and the community has reached mistaken conclusions about the sources of accuracy gains. Our focus on cost in addition to accuracy motivates the new goal of jointly optimizing the two metrics. We design and implement one such optimization, showing its potential to greatly reduce cost while maintaining accuracy. Second, the benchmarking needs of model and downstream developers have been conflated, making it hard to identify which agent would be best suited for a particular application. Third, many agent benchmarks have inadequate holdout sets, and sometimes none at all. This has led to agents that are fragile because they take shortcuts and overfit to the benchmark in various ways. We prescribe a principled framework for avoiding overfitting. Finally, there is a lack of standardization in evaluation practices, leading to a pervasive lack of reproducibility.",
+        "score": 0.6704299827677297,
+        "source": "005 - AI Agents That Matter.pdf",
+        "page": 1
+      },
+      {
+        "text": "With so many different agents—many behind paywalls and all evaluated in bespoke ways—how are end users and AI developers to know which perform best?   Unfortunately, existing agent benchmark suites have several deficiencies, when considered as a general measure of AI skill, including for their ability to do scientific research (Table 1). First, suites often lack the standard task environments and tools necessary for realistic, controlled comparison of agents on a level playing field; for example, no large-scale, controlled document retrieval tools exist, making it unclear whether a ‘winning’ agent has superior AI capabilities or merely access to a more relevant information source. Second, they fail to properly account for confounding variables; we are unaware of agent benchmarks that account for variations in tool usage, and only a few like HAL (Kapoor et al., 2025) measure cost, which is critical since even simplistic strategies (e.g., taking a majority vote over repeated invocation) can boost accuracy by spending more (Kapoor et al., 2024).",
+        "score": 0.5859106796832596,
+        "source": "143 - AstaBench Rigorous Benchmarking of AI Agents with a Scientific Research Suite.pdf",
+        "page": 2
+      },
+      {
+        "text": "For example, the authors of SWE-Agent capped each run of the agent at $4 USD, which translates to hundreds of thousands of language model tokens.   As a result, agent benchmarking comes with distinct challenges. This paper empirically demonstrates these challenges and provides recommendations for addressing them. Specifically, we make five contributions.   1. AI agent evaluations must be cost-controlled (Section 2). The language models underlying most AI agents are stochastic. This means simply calling the underlying model multiple times can increase accuracy [27, 6, 26]. We introduce three new simple baseline agents and empirically   *Equal Contribution. Contact: {sayashk,stroebl}@princeton.edu   ar X   iv :2   40 7.   01 50   2v 1   [ cs   .L G   ] 1   J ul   2 02   4show that they outperform many SoTA complex agent architectures on HumanEval [64, 65, 44] while costing much less. Therefore, agent evaluations must be cost-controlled; otherwise it will encourage researchers to develop extremely costly agents just to claim they topped the leaderboard.   2. Jointly optimizing accuracy and cost can yield better agent design (Section 3). Visualizing evaluation results as a Pareto curve of accuracy and inference cost opens up a new space of agent design: jointly optimizing the two metrics.",
+        "score": 0.5859042752231826,
+        "source": "005 - AI Agents That Matter.pdf",
+        "page": 1
+      },
+      {
+        "text": "But as we have seen, these frameworks don’t suffice for evaluating AI agents. Developing an agent evaluation framework is a ripe area for future work.   7 Conclusion   AI agent benchmarking is new and best practices haven’t yet been established, making it hard to distinguish genuine advances from hype. Our thesis is that agents are sufficiently different from models that benchmarking practices need to be rethought. We have taken the first steps toward a principled approach to agent benchmarking, resulting in recommendations including cost-controlled comparisons, separating model and downstream evaluation, preventing shortcuts using appropriate hold-outs, and greater standardization of evaluation practices. We hope these steps will raise the rigor of AI agent evaluation and provide a firm foundation for progress.   11Acknowledgments and Disclosure of Funding   We thank Rishi Bommasani, Rumman Chowdhury, Omar Khattab, Percy Liang, Shayne Longpre, Yifan Mai, Morgan McGuire, Matt Salganik, Hailey Schoelkopf, and Venia Veselovsky for discussions and inputs that informed our analysis. We are grateful to the authors of the papers we engage with for their quick responses and for sharing their code, which makes such reproduction analysis possible in the first place.",
+        "score": 0.5790430529896091,
+        "source": "005 - AI Agents That Matter.pdf",
+        "page": 11
+      },
+      {
+        "text": "We prescribe a principled framework for avoiding overfitting. Finally, there is a lack of standardization in evaluation practices, leading to a pervasive lack of reproducibility. We hope that the steps we introduce for addressing these shortcomings will spur the development of agents that are useful in the real world and not just accurate on benchmarks.   1 Introduction   Compound AI systems, or AI agents, are becoming an important research direction. Zaharia et al. [63] argue that “compound AI systems will likely be the best way to maximize AI results in the future, and might be one of the most impactful trends in AI in 2024.” Over a dozen agent benchmarks have been released, spanning domains such as web interaction [66], programming [21] and tool use [39]. Many benchmarks developed for LLM evaluation have also been used for agent evaluation.   Agent evaluation differs from language model evaluation in fundamental ways. Agents can be used on tasks that are harder, more realistic, have more real-world utility, and usually don’t have a single correct answer. For example, agents can use the command line to carry out tasks; SWE-Agent even includes its own agent-computer interface [59]. Agents can cost much more than a single model call. For example, the authors of SWE-Agent capped each run of the agent at $4 USD, which translates to hundreds of thousands of language model tokens.   As a result, agent benchmarking comes with distinct challenges.",
+        "score": 0.5693849421969899,
+        "source": "005 - AI Agents That Matter.pdf",
+        "page": 1
+      }
+    ],
+    "sources": [
+      "005 - AI Agents That Matter.pdf",
+      "143 - AstaBench Rigorous Benchmarking of AI Agents with a Scientific Research Suite.pdf",
+      "005 - AI Agents That Matter.pdf",
+      "005 - AI Agents That Matter.pdf",
+      "005 - AI Agents That Matter.pdf"
+    ]
+  }
+}

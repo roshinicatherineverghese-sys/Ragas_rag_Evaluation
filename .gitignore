@@ -1,0 +1,25 @@
+# Private configuration and credentials (at every directory level)
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+secrets*.json
+# Python environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+# Temporary/editor/OS artifacts
+*.tmp
+*.bak
+*.log
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+README_next_step.md

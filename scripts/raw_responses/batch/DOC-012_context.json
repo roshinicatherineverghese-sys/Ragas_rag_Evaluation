@@ -1,0 +1,41 @@
+{
+  "question_id": "DOC-012",
+  "route": "/v1/context",
+  "status_code": 200,
+  "latency_seconds": 0.385,
+  "response": {
+    "query": "What does G-Eval use to evaluate generated text, and what potential evaluator bias does its paper note?",
+    "contexts": [
+      {
+        "text": "Unified Evaluators Recently, some evaluators have been developed to assess text quality from multiple dimensions by varying the input and out- put contents (Yuan et al., 2021) or the model vari- ants (Mehri and Eskenazi, 2020) they use. UniEval (Zhong et al., 2022) is a unified evaluator that can evaluate different aspects of text generation as QA tasks. By changing the question format, it can han- dle different evaluation tasks.   LLM-based Evaluators Fu et al. (2023) propose GPTScore, a new framework that evaluated texts with generative pre-training models like GPT-3. It assumes that a generative pre-training model will assign a higher probability of high-quality gener- ated text following a given instruction and context. Wang et al. (2023) conduct a preliminary survey of using ChatGPT as a NLG evaluator. Kocmi and Federmann (2023) proposed to use GPT models for evaluating machine translation tasks.   6 Conclusion   In this paper, we propose G-EVAL, a framework of using LLM with chain-of-thoughts (CoT) to eval- uate the quality of generated texts. We conduct extensive experiments on two NLG tasks, text sum- marization and dialogue generation, and show that G-EVAL can outperform state-of-the-art evaluators and achieve higher human correspondence.",
+        "score": 0.5843717114928835,
+        "source": "134 - G-Eval NLG Evaluation using GPT-4 with Better Human Alignment.pdf",
+        "page": 8
+      },
+      {
+        "text": "G-EVAL may have a bias towards the LLM- generated summaries because the model could share the same concept of evaluation criteria during generation and evaluation.   Our work should be considered as a preliminary study on this issue, and more research is needed to fully understand the behavior of LLM-based   2We use G-EVAL-4 in this experiment, because its su- periority in evaluating summarization tasks. Although it has different distribution with with GPT-3.5, the two LLMs should share similar behaviors in terms of text generation.   3.75   3.8   3.85   3.9   3.95   4   Human Summary   GPT-3.5 Summary   Human Summary   GPT-3.5 Summary   Human Summary   GPT-3.5 Summary   Human Summary is Better LLM Summary is Better Equally Good   Figure 2: Averaged G-EVAL-4’s scores for human- written summaries and GPT-3.5 summaries, divided by human judges’ preference.   evaluators to reduce its inherent bias towards LLM- generated text. We highlight this concern in the context that LLM-based evaluators may lead to self-reinforcement of LLMs if the evaluation score is used as a reward signal for further tuning.",
+        "score": 0.5791919387407376,
+        "source": "134 - G-Eval NLG Evaluation using GPT-4 with Better Human Alignment.pdf",
+        "page": 6
+      },
+      {
+        "text": "The evaluator output is formatted as a form. Moreover, the probabilities of the output rating tokens can be used to refine the final met- ric. We conduct extensive experiments on three meta-evaluation benchmarks of two NLG tasks: text summarization and dialogue generation. The results show that G-EVAL can outperform existing NLG evaluators by a large margin in terms of corre- lation with human evaluations. Finally, we conduct analysis on the behavior of LLM-based evaluators, and highlight the potential issue of LLM-based evaluator having a bias towards the LLM-generated texts.   ar X   iv :2   30 3.   16 63   4v 3   [ cs   .C L   ] 2   3 M   ay 2   02 3         https://github.com/nlpyang/gevalAuto CoT   Task Introduction   You will be given one summary written for a news article. Your task is to rate the summary on one metric ……   Evaluation Criteria   Coherence (1-5) - the collective quality of all sentences. We align this dimension with the DUC quality question of structure and coherence ……   Evaluation Steps   1. Read the news article carefully and identify the main topic and key points. 2. Read the summary and compare it to the news article.",
+        "score": 0.5671426260660831,
+        "source": "134 - G-Eval NLG Evaluation using GPT-4 with Better Human Alignment.pdf",
+        "page": 1
+      },
+      {
+        "text": "We show that G-EVAL with GPT-4 as the backbone model achieves a Spearman correlation of 0.514 with human on summarization task, outperforming all previous methods by a large margin. We also propose analysis on the behavior of LLM-based eval- uators, and highlight the potential concern of LLM-based evaluators having a bias towards the LLM-generated texts. 1   1 Introduction   Evaluating the quality of natural language genera- tion systems is a challenging problem even when large language models can generate high-quality and diverse texts that are often indistinguishable from human-written texts (Ouyang et al., 2022). Traditional automatic metrics, such as BLEU (Pap- ineni et al., 2002), ROUGE (Lin, 2004), and ME- TEOR (Banerjee and Lavie, 2005), are widely used for NLG evaluation, but they have been shown to   1https://github.com/nlpyang/geval   have relatively low correlation with human judg- ments, especially for open-ended generation tasks. Moreover, these metrics require associated refer- ence output, which is costly to collect for new tasks.   Recent studies propose directly using LLMs as reference-free NLG evaluators (Fu et al., 2023; Wang et al., 2023).",
+        "score": 0.5578567139686627,
+        "source": "134 - G-Eval NLG Evaluation using GPT-4 with Better Human Alignment.pdf",
+        "page": 1
+      },
+      {
+        "text": ". The dataset can be divided in three categories:   1) human-written summaries that are rated higher than GPT-3.5 summaries by human judges, 2) human-written summaries that are rated lower than GPT-3.5 summaries by human judges, and 3) human-written summaries and GPT-3.5 summaries are rated equally good by human judges. We use G- EVAL-4 to evaluate the summaries in each category, and compare the averaged scores. 2   The results are shown in Figure 2. We can see that, G-EVAL-4 assigns higher scores to human- written summaries when human judges also pre- fer human-written summaries, and assigns lower scores when human judges prefer GPT-3.5 sum- maries. However, G-EVAL-4 always gives higher scores to GPT-3.5 summaries than human-written summaries, even when human judges prefer human- written summaries. We propose two potential rea- sons for this phenomenon:   1. NLG outputs from high-quality systems are in natural difficult to evaluate. The authors of the original paper found that inter-annotator agreement on judging human-written and LLM-generated summaries is very low, with Krippendorff’s alpha at 0.07.   2. G-EVAL may have a bias towards the LLM- generated summaries because the model could share the same concept of evaluation criteria during generation and evaluation.",
+        "score": 0.5531881023060033,
+        "source": "134 - G-Eval NLG Evaluation using GPT-4 with Better Human Alignment.pdf",
+        "page": 6
+      }
+    ]
+  }
+}
