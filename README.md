@@ -1,6 +1,6 @@
-# Roshini's LiteratureExplorer RAG Evaluation
+#  LiteratureExplorer RAG Evaluation
 
-University of Oulu - AI Engineering Assignment 2. This repository preserves Roshini's saved evaluation evidence and scripts. It contains 32 scored records (8 WOLF including SMOKE-001, 12 DOC, and 12 NEW) and four separate out-of-scope probes. Probes are excluded from Ragas scoring.
+ It contains 32 scored records (8 WOLF including SMOKE-001, 12 DOC, and 12 NEW) and four separate out-of-scope probes. Probes are excluded from Ragas scoring.
 
 ## Repository structure
 
@@ -122,6 +122,4 @@ python test_missing_messages.py
 
 These scripts use LiteratureExplorer credentials and save `results/error_handling_tests.json` and `results/error_handling_missing_messages.json`. They exit without requests if their result file already exists. Preserve the saved logs; do not delete evidence just to rerun a test.
 
-## Evidence and limitations
 
-All seven result files are retained, including the earlier WOLF pilot. Scores and endpoint evidence are preserved as supplied, not regenerated for publication. Question approval labels and references are original evidence, not a new independent verification of the papers. Source catalog metadata and retrieved filenames may differ; preserve the WOLF catalog/index filename mismatch rather than assuming they match. This small, serial, cached evaluation does not establish full document coverage, load performance, or population-wide quality.
