@@ -5,7 +5,7 @@ Caches successful scores, records judge failures separately, and skips those
 failures on subsequent runs unless --retry-failed is explicitly requested.
 
 For Windows + Conda suro:
-    python evaluate_batch_fixed.py --limit 20
+    python evaluate_batch.py --limit 32
 """
 import argparse
 import asyncio

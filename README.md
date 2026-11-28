@@ -29,7 +29,7 @@ scripts/
         wolf_pilot_results.json
 ```
 
-Draft expansion CSVs, obsolete starter documentation, and duplicate smoke files are omitted. Scripts are retained in their original folder so paths continue to work. The original source files and copied evaluation evidence have not been edited.
+Draft expansion CSVs, obsolete starter documentation, and duplicate smoke files are omitted. Scripts are grouped under `scripts/`, preserving their relative data paths. Evaluation evidence is unchanged; one script's directory instruction was updated during preparation, and the batch evaluation example command was corrected during the documentation audit. The original source files remain unchanged.
 
 ## Installation and private configuration
 
@@ -92,7 +92,7 @@ The earlier one-record pilot is retained:
 python evaluate_wolf_pilot.py
 ```
 
-It reads `test_set/wolf_preview.json`, uses Lehmus, and saves `results/wolf_pilot_results.json`, reusing existing pilot scores. The pilot is separate from the final 32-record batch results.
+It reads `test_set/wolf_preview.json`, uses Lehmus, and saves `results/wolf_pilot_results.json`, reusing existing pilot scores. The pilot is separate from the final 32-record batch results. The saved SMOKE-001 Answer Relevancy scores differ between the earlier pilot (approximately 0.925968) and the final batch (approximately 0.917202). These are separate saved runs; the saved metadata does not establish the exact cause of the difference. The final summary uses the batch scores.
 
 ### Summarize and inspect saved evidence
 
